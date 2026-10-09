@@ -2,7 +2,8 @@
 
 import { cn } from "@homepage/ui/lib/utils";
 import { useControllableState } from "@radix-ui/react-use-controllable-state";
-import { domAnimation, LazyMotion, m, useReducedMotion } from "framer-motion";
+import { domAnimation, LazyMotion, useReducedMotion } from "motion/react";
+import * as m from "motion/react-m";
 import Image from "next/image";
 import {
 	type ComponentProps,
@@ -13,7 +14,6 @@ import {
 	useContext,
 	useMemo,
 } from "react";
-import { cutoutCardSurfaceClassName } from "./cutout-card-tokens";
 
 /** Staggered text/footer entrance inside `CutoutCardContent` — use with `motion.div` children. */
 export function useCutoutContentStaggerVariants() {

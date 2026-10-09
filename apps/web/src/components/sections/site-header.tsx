@@ -2,8 +2,6 @@
 
 import { Column, Flex, StatusIndicator, Text } from "@once-ui-system/core";
 import { DotGothic16 } from "next/font/google";
-import { useCallback } from "react";
-import { getDate } from "@/lib/get-date";
 
 const bitcountFont = DotGothic16({
 	subsets: ["latin"],
@@ -48,7 +46,10 @@ export default function SiteHeader() {
 					horizontal="center"
 				>
 					<Text variant="label-default-l" className="text-muted-foreground">
-						{getDate()}
+						{new Date().toLocaleDateString("en-US", {
+							month: "long",
+							day: "numeric",
+						})}
 					</Text>
 					<Flex fit overflow="hidden" className="roudned-full">
 						<StatusIndicator color="orange" className="rounded-full" size="m" />

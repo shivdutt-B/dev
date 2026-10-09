@@ -1,11 +1,10 @@
 "use client";
 
-import { AnimatePresence, domAnimation, LazyMotion, m } from "framer-motion";
-import Image from "next/image";
-
-import { memo, useCallback, useState } from "react";
-import "swiper/swiper.css";
 import { cn } from "@homepage/ui/lib/utils";
+import { AnimatePresence, domAnimation, LazyMotion } from "motion/react";
+import * as m from "motion/react-m";
+import Image from "next/image";
+import { memo, useCallback, useState } from "react";
 
 const images = [
 	{
@@ -72,7 +71,10 @@ const CardItem = memo(function CardItem({
 	index,
 	onActivate,
 }: CardItemProps) {
-	const handleActivate = useCallback(() => onActivate(index), [onActivate, index]);
+	const handleActivate = useCallback(
+		() => onActivate(index),
+		[onActivate, index],
+	);
 	return (
 		<m.div
 			role="button"

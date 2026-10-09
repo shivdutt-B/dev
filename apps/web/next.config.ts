@@ -1,4 +1,3 @@
-import "@homepage/env/web";
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
@@ -7,12 +6,6 @@ const nextConfig: NextConfig = {
 	allowedDevOrigins: ["10.26.216.207"],
 	images: {
 		remotePatterns: [
-			{ protocol: "https", hostname: "i.pinimg.com" },
-			{ protocol: "https", hostname: "mritcuhqiyieibsbspwt.supabase.co" },
-			{ protocol: "https", hostname: "www.google.com" },
-			{ protocol: "https", hostname: "i.scdn.co" },
-			{ protocol: "https", hostname: "img.avatardecoration.com" },
-			{ protocol: "https", hostname: "cdn.cosmos.so" },
 			{ protocol: "https", hostname: "**" },
 			{ protocol: "http", hostname: "**" },
 		],

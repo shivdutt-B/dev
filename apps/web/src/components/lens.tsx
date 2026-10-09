@@ -3,7 +3,7 @@
 import { AnimatePresence } from "motion/react";
 import * as m from "motion/react-m";
 import type React from "react";
-import { useCallback, useMemo, useRef, useState } from "react";
+import { useRef, useState } from "react";
 
 interface Position {
 	/** The x coordinate of the lens */
@@ -32,8 +32,6 @@ interface LensProps {
 	/** The aria label of the lens */
 	ariaLabel?: string;
 }
-
-("use memo");
 
 export function Lens({
 	children,

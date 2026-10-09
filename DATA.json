@@ -1,0 +1,281 @@
+{
+  "_notes": {
+    "purpose": "All site content for the portfolio, extracted from the existing React app so it can be dropped into a new codebase.",
+    "assets": "Every path under /assets/ mirrors src/assets/ one-to-one. Copy src/assets/ to the new project's public directory and every reference below resolves unchanged.",
+    "icons": "Icon values are names, not components. Map them to your icon set — all of them are lucide-react names (github -> Github, x -> Twitter or X, codolio -> Code, home -> HomeIcon).",
+    "techStack": "technology slugs are skillicons.dev slugs. Build the logo URL as {provider}{slug}.",
+    "dsa": "DSA numbers are NOT stored here — they are fetched live from the Codolio API. Only the endpoint, the handles and the label/url map live in this file.",
+    "achievements": "Achievements are plain text. The original app wrapped key metrics in <span class=\"font-bold text-blue-600\">, which is presentation, not content — it was stripped."
+  },
+
+  "profile": {
+    "name": "Shivdutt Bhadakwad",
+    "displayName": "Shivdutt",
+    "greeting": "Shivdutt here 🗿",
+    "role": "Full Stack Development & DevOps",
+    "location": "Maharashtra, India",
+    "avatar": "/assets/displayPicture/me.png",
+    "avatarAlt": "Shivdutt - Full Stack Developer",
+    "resume": "/assets/resume/shivdutt.pdf",
+    "favicon": "/assets/favIcon/favicon-face.png",
+    "about": "I’m a computer engineering student passionate about building full-stack applications that scale seamlessly. From developing deployment platforms to designing monitoring tools, I love transforming ideas into impactful products while continuously exploring modern web and DevOps technologies.",
+    "aboutEmphasis": [
+      "computer engineering student",
+      "full-stack applications",
+      "deployment platforms",
+      "monitoring tools",
+      "modern web and DevOps technologies"
+    ]
+  },
+
+  "contact": {
+    "email": "shivdutt059@gmail.com",
+    "tel": "+91 70584 04824"
+  },
+
+  "navigation": [
+    { "label": "Home", "href": "/", "icon": "home" }
+  ],
+
+  "socials": [
+    {
+      "name": "GitHub",
+      "url": "https://github.com/shivdutt-B",
+      "icon": "github",
+      "showInNavbar": true
+    },
+    {
+      "name": "LinkedIn",
+      "url": "https://linkedin.com/in/shivdutt-bhadakwad-07a462280",
+      "icon": "linkedin",
+      "showInNavbar": true
+    },
+    {
+      "name": "Codolio",
+      "url": "https://codolio.com/profile/CatFish",
+      "icon": "codolio",
+      "showInNavbar": true
+    },
+    {
+      "name": "Twitter",
+      "url": "https://x.com/shivdutt059",
+      "icon": "x",
+      "showInNavbar": true
+    },
+    {
+      "name": "Instagram",
+      "url": "https://www.instagram.com/_shivdutt._/?hl=en",
+      "icon": "instagram",
+      "showInNavbar": true
+    }
+  ],
+
+  "techStack": {
+    "provider": "https://skillicons.dev/icons?i=",
+    "slugs": [
+      "html",
+      "css",
+      "js",
+      "nextjs",
+      "react",
+      "nodejs",
+      "express",
+      "mongodb",
+      "mysql",
+      "postgres",
+      "prisma",
+      "bootstrap",
+      "ts",
+      "tailwind",
+      "python",
+      "cpp",
+      "git",
+      "github",
+      "postman",
+      "aws",
+      "docker",
+      "kubernetes",
+      "jenkins",
+      "ansible",
+      "kafka",
+      "redis",
+      "redux",
+      "nginx"
+    ],
+    "local": [
+      { "name": "recoil", "logo": "/assets/techLogos/recoil.png" },
+      { "name": "socketio", "logo": "/assets/techLogos/socketio.png" }
+    ]
+  },
+
+  "experience": [
+    {
+      "company": "ByteHint",
+      "title": "Full Stack Engineer",
+      "href": "https://bytehint.com",
+      "location": "Remote",
+      "logo": "/assets/experience/bytehint.png",
+      "start": "Oct 2025",
+      "end": "Mar 2026",
+      "period": "Oct 2025 - Mar 2026",
+      "duration": "6 Months",
+      "description": "Rebuilt company website in Next.js across 12 pages, boosting Lighthouse score from 44 to 91 & doubling average session duration from 1 min to 2.5 mins. Integrated Strapi CMS across 4 page templates, cutting website update time from 3.5 hrs to under 1 hr and enabling non-technical editors to publish without developer involvement. Developed a real-time alerting system with AWS CloudWatch, SNS & Spike.sh for a application serving 900K+ users, reducing incident detection time from 30 minutes to under 2 minutes.",
+      "achievements": [
+        "Rebuilt company website in Next.js across 12 pages, boosting Lighthouse score from 44 to 91 & doubling average session duration from 1 min to 2.5 mins.",
+        "Integrated Strapi CMS across 4 page templates, cutting website update time from 3.5 hrs to under 1 hr and enabling non-technical editors to publish without developer involvement.",
+        "Developed a real-time alerting system with AWS CloudWatch, SNS & Spike.sh for a application serving 900K+ users, reducing incident detection time from 30 minutes to under 2 minutes."
+      ]
+    },
+    {
+      "company": "Deeplure",
+      "title": "DevOps Intern",
+      "href": "https://deeplure.org",
+      "location": "Remote",
+      "logo": "/assets/experience/deeplure.png",
+      "start": "Aug 2025",
+      "end": "Sep 2025",
+      "period": "Aug 2025 - Sep 2025",
+      "duration": "2 Months",
+      "description": "Deployed 3 microservices via GitHub Actions CI/CD, automating 6+ manual steps & slashing release cycle time from 1 hr to under 10 mins. Managed 15+ secrets via Infisical, eliminating all hardcoded credentials in production & reducing credential-related security risk to almost zero. Containerized 3 production microservices using Docker, ensuring consistent deployments across development and production while eliminating environment-related issues.",
+      "achievements": [
+        "Deployed 3 microservices via GitHub Actions CI/CD, automating 6+ manual steps & slashing release cycle time from 1 hr to under 10 mins.",
+        "Managed 15+ secrets via Infisical, eliminating all hardcoded credentials in production & reducing credential-related security risk to almost zero.",
+        "Containerized 3 production microservices using Docker, ensuring consistent deployments across development and production while eliminating environment-related issues."
+      ]
+    },
+    {
+      "company": "Autonoms",
+      "title": "Co-Founder & Full Stack Engineer",
+      "href": "",
+      "location": "Remote",
+      "logo": "/assets/experience/autonoms.png",
+      "start": "Sep 2024",
+      "end": "Oct 2024",
+      "period": "Sep 2024 - Oct 2024",
+      "duration": "2 Months",
+      "description": "Co-founded a digital agency delivering website development, UI/UX design, SEO, & branding solutions for small & medium-sized businesses, onboarding 4 clients within 2 months & generating ₹100K+ in revenue. Delivered 5 projects driving a 30% average increase in user engagement, directly generating 2 referral clients. Developed a biometric attendance system for 50+ workers, significantly reducing manual attendance errors & saving supervisors 3+ hours per week.",
+      "achievements": [
+        "Co-founded a digital agency delivering website development, UI/UX design, SEO, & branding solutions for small & medium-sized businesses, onboarding 4 clients within 2 months & generating ₹100K+ in revenue.",
+        "Delivered 5 projects driving a 30% average increase in user engagement, directly generating 2 referral clients.",
+        "Developed a biometric attendance system for 50+ workers, significantly reducing manual attendance errors & saving supervisors 3+ hours per week."
+      ]
+    }
+  ],
+
+  "projects": [
+    {
+      "title": "Gorr",
+      "description": "A cloud-based application deployment platform that enables one-click deployments, real-time monitoring, and live log streaming, powered by AWS S3 & ECS. Architected a microservices-based deployment platform with live build monitoring, & dynamic domain routing, handling 100+ concurrent deployments using AWS ECS. Automatically fetches source code from GitHub and intelligently detects the project framework (React.js, Next.js, Vue.js, etc.) to configure the appropriate build and deployment pipeline. Engineered a live deployment log viewer using Socket.IO & Redis, allowing users to monitor application deployments in real time with ≤100ms latency.",
+      "technologies": [
+        "typescript",
+        "react",
+        "nodejs",
+        "express",
+        "postgres",
+        "aws",
+        "docker",
+        "redis",
+        "socketio"
+      ],
+      "image": "/assets/project-demo/gorr/ss1.png",
+      "screenshots": [
+        "/assets/project-demo/gorr/ss1.png",
+        "/assets/project-demo/gorr/ss2.png",
+        "/assets/project-demo/gorr/ss3.png",
+        "/assets/project-demo/gorr/ss4.png",
+        "/assets/project-demo/gorr/gorr-architecture.jpg"
+      ],
+      "links": [
+        {
+          "type": "Website",
+          "href": "https://gorr-phi.vercel.app/",
+          "icon": "globe"
+        },
+        {
+          "type": "Github",
+          "href": "https://github.com/shivdutt-B/gorr/",
+          "icon": "github"
+        },
+        {
+          "type": "Youtube",
+          "href": "https://www.youtube.com/watch?v=kSnP80ctjlw",
+          "icon": "youtube"
+        }
+      ]
+    },
+    {
+      "title": "Heimdall",
+      "description": "A server monitoring platform used by 25+ users that prevents servers hosted on Render, Railway, & Fly.io from shutting down due to inactivity by automatic pinging, eliminating cold starts while tracking real-time metrics. Architected an automated monitoring system that pings backend servers thousands of times daily, preventing servers from sleeping & eliminating 30–50 seconds of load delays. Engineered background task queues using BullMQ & Redis handling 7.5K+ jobs per day, while sending instant alerts if the server goes offline. Built a live monitoring dashboard with React & Recharts & implemented intelligent caching using Recoil, reducing redundant API calls by 50%.",
+      "technologies": [
+        "typescript",
+        "react",
+        "nodejs",
+        "express",
+        "postgres",
+        "aws",
+        "docker",
+        "redis",
+        "bullmq"
+      ],
+      "image": "/assets/project-demo/heimdall/ss1.png",
+      "screenshots": [
+        "/assets/project-demo/heimdall/ss1.png",
+        "/assets/project-demo/heimdall/ss2.png",
+        "/assets/project-demo/heimdall/ss3.png",
+        "/assets/project-demo/heimdall/ss4.png",
+        "/assets/project-demo/heimdall/ss5.png",
+        "/assets/project-demo/heimdall/heimdall-architecture.jpg"
+      ],
+      "links": [
+        {
+          "type": "Website",
+          "href": "https://heimdall-pings.vercel.app/",
+          "icon": "globe"
+        },
+        {
+          "type": "Github",
+          "href": "https://github.com/shivdutt-B/heimdall/",
+          "icon": "github"
+        },
+        {
+          "type": "Youtube",
+          "href": "https://www.youtube.com/watch?v=-B-Hw2NKQGc",
+          "icon": "youtube"
+        }
+      ]
+    }
+  ],
+
+  "dsa": {
+    "live": true,
+    "endpoint": "https://api.codolio.com/profile",
+    "userKey": "CatFish",
+    "request": "GET {endpoint}?userKey={userKey}",
+    "profileUrl": "https://codolio.com/profile/CatFish",
+    "handle": "CatFish",
+    "primaryLanguage": {
+      "name": "C++",
+      "note": "Primary"
+    },
+    "platformUrls": {
+      "leetcode": "https://leetcode.com/u/shivdutt-B/",
+      "geeksforgeeks": "https://www.geeksforgeeks.org/user/shivdu9f79/"
+    },
+    "responseFields": {
+      "platforms": "data.platformProfiles.platformProfiles[]",
+      "platformKey": "[].platform  (e.g. \"leetcode\", \"geeksforgeeks\")",
+      "handle": "[].userStats.handle",
+      "avatar": "[].userStats.titlePhoto",
+      "total": "[].totalQuestionStats.totalQuestionCounts",
+      "easy": "[].totalQuestionStats.easyQuestionCounts",
+      "medium": "[].totalQuestionStats.mediumQuestionCounts",
+      "hard": "[].totalQuestionStats.hardQuestionCounts",
+      "maxStreak": "[].dailyActivityStatsResponse.maxStreak",
+      "topics": "[].topicAnalysisStats.topicWiseDistribution  (object of topic -> count)"
+    },
+    "derived": {
+      "fundamental": "total - (easy + medium + hard)",
+      "maxStreak": "max across platforms"
+    }
+  }
+}
