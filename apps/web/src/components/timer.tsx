@@ -295,7 +295,6 @@ export function useTimer({
 
 	useLayoutEffect(() => {
 		if (loading) {
-			// react-doctor-disable-next-line react-hooks-js/set-state-in-effect
 			start();
 		} else {
 			stop();

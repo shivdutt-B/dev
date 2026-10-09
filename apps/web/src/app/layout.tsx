@@ -3,8 +3,6 @@ import { DM_Sans, Geist, Geist_Mono } from "next/font/google";
 import "../index.css";
 import { cn } from "@homepage/ui/lib/utils";
 import { Flex } from "@once-ui-system/core";
-import { Analytics } from "@vercel/analytics/next";
-import { SpeedInsights } from "@vercel/speed-insights/next";
 import { ReactLenis } from "lenis/react";
 import Script from "next/script";
 import Providers from "@/components/providers";
@@ -48,8 +46,6 @@ export default function RootLayout({
       >
         <ReactLenis root>
           <JsonLd />
-          <Analytics />
-          <SpeedInsights />
           <main>
             <Providers>
               <Flex
