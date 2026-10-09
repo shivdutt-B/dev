@@ -4,7 +4,6 @@ import "../index.css";
 import { cn } from "@homepage/ui/lib/utils";
 import { Flex } from "@once-ui-system/core";
 import { ReactLenis } from "lenis/react";
-import Script from "next/script";
 import Providers from "@/components/providers";
 import { JsonLd } from "@/content/json-ld";
 import { getMetadata } from "@/lib/metadata";
@@ -34,13 +33,6 @@ export default function RootLayout({
       suppressHydrationWarning
       className={cn("font-sans", dmSans.variable)}
     >
-      <head>
-        {/* <Script
-					src="//unpkg.com/react-scan/dist/auto.global.js"
-					crossOrigin="anonymous"
-					strategy="beforeInteractive"
-				/> */}
-      </head>
       <body
         className={`${geistSans.variable} ${geistMono.variable} overflow-x-hidden antialiased`}
       >
@@ -51,7 +43,7 @@ export default function RootLayout({
               <Flex
                 fillWidth
                 fillHeight
-                className="bg-border dark:bg-accent-foreground"
+                className="bg-accent"
                 horizontal="center"
                 vertical="start"
               >

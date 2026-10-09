@@ -12,29 +12,22 @@ import HeroSection from "@/components/sections/hero-section";
 import MapSection from "@/components/sections/map-section";
 import PhotoGrid from "@/components/sections/photo-grid";
 import ProjectsSection from "@/components/sections/projects-section";
-import SiteHeader from "@/components/sections/site-header";
 import SkillsSection from "@/components/sections/skills-section";
 import TimerSection from "@/components/sections/timer-section";
 export default function Home() {
   return (
     <>
-      <ProgressiveBlur position="top" backgroundColor="#f5f4f3" height="0px" />
       <Flex
         fillWidth
         fitHeight
         minWidth="100vw"
-        paddingX={1.5}
-        paddingY={1.5}
         horizontal="center"
         direction="column"
         gap={1}
         vertical="start"
-        className="h-[vh]"
       >
-        <SiteHeader />{" "}
         <Flex direction="column" fitHeight fillWidth>
           <Flex
-            className="rounded-t-3xl rounded-b-0 bg-accent "
             fillHeight
             fillWidth
             paddingX={2}
@@ -43,7 +36,6 @@ export default function Home() {
             horizontal="center"
             vertical="start"
           >
-            {" "}
             <Column
               fillWidth
               fillHeight
@@ -69,7 +61,7 @@ export default function Home() {
           </Flex>
           <Flex
             fillWidth
-            className="relative rounded-t-0 rounded-b-3xl bg-accent "
+            className="relative"
             overflowX="hidden"
             overflowY="hidden"
             style={{ minHeight: "60svh", minWidth: "100%" }}
@@ -81,9 +73,6 @@ export default function Home() {
           <FluidGradientText text="divyanshudhruv" />
         </Flex>
       </Flex>
-      {/* <div className="relative h-[200vh] w-full bg-[#FAFDEE]">
-        <Skiper19Line className="sticky top-0 h-screen w-full" />
-      </div> */}
       <ProgressiveBlur
         position="bottom"
         backgroundColor="#f5f4f3"

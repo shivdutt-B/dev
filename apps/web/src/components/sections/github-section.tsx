@@ -29,7 +29,7 @@ export default function GitHubSection({ id }: { id: string }) {
 			overflowY="hidden"
 			gap={0.5}
 		>
-			<GitHubCalendar
+			{/* <GitHubCalendar
 				username="divyanshudhruv"
 				colorScheme="orange"
 				cellSize={16}
@@ -37,13 +37,13 @@ export default function GitHubSection({ id }: { id: string }) {
 				display={{ dayLabels: true }}
 				startDate="2024-09-06"
 				endDate="auto"
-			/>
+			/> */}
 			<Flex fillWidth horizontal="end">
-				<ContributionLegend
+				{/* <ContributionLegend
 					colorScheme="orange"
 					cellSize={16}
 					cellShape="rounded"
-				/>
+				/> */}
 			</Flex>
 		</Flex>
 	);
