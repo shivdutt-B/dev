@@ -1,0 +1,5 @@
+/* Tailwind + theme tokens */
+@import "./theme.css";
+/* once-ui core — must stay LAST so its reset wins over Tailwind preflight */
+@import "@once-ui-system/core/css/tokens.css";
+@import "@once-ui-system/core/css/styles.css";

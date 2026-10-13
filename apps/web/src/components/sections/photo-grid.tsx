@@ -22,7 +22,7 @@ export default function PhotoGrid({ id }: { id: string }) {
 			xs={{ columns: 1 }}
 			gap="12"
 		>
-			{/* {images.map((src, i) => (
+			{images.map((src, i) => (
 				<Lens key={src}>
 					<Media
 						src={src}
@@ -31,7 +31,7 @@ export default function PhotoGrid({ id }: { id: string }) {
 						aspectRatio={aspectRatios[i]}
 					/>
 				</Lens>
-			))} */}
+			))}
 		</MasonryGrid>
 	);
 }

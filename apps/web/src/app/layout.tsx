@@ -3,7 +3,10 @@ import { DM_Sans, Geist, Geist_Mono } from "next/font/google";
 import "../index.css";
 import { cn } from "@homepage/ui/lib/utils";
 import { Flex } from "@once-ui-system/core";
+import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import { ReactLenis } from "lenis/react";
+import Script from "next/script";
 import Providers from "@/components/providers";
 import { JsonLd } from "@/content/json-ld";
 import { getMetadata } from "@/lib/metadata";
@@ -33,17 +36,26 @@ export default function RootLayout({
       suppressHydrationWarning
       className={cn("font-sans", dmSans.variable)}
     >
+      <head>
+        {/* <Script
+					src="//unpkg.com/react-scan/dist/auto.global.js"
+					crossOrigin="anonymous"
+					strategy="beforeInteractive"
+				/> */}
+      </head>
       <body
         className={`${geistSans.variable} ${geistMono.variable} overflow-x-hidden antialiased`}
       >
         <ReactLenis root>
           <JsonLd />
+          <Analytics />
+          <SpeedInsights />
           <main>
             <Providers>
               <Flex
                 fillWidth
                 fillHeight
-                className="bg-accent"
+                className="bg-border dark:bg-accent-foreground"
                 horizontal="center"
                 vertical="start"
               >
