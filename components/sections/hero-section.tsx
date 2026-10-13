@@ -98,6 +98,12 @@ export default function HeroSection({ id }: { id: string }) {
             boxColor="bg-orange-500"
             href={socials.github}
           />
+          <PremiumButton
+            text="Resume"
+            className="w-fit"
+            boxColor="bg-teal-500"
+            href={socials.resume}
+          />
           {/* <PremiumButton
             text="Linkedin"
             className="w-fit"

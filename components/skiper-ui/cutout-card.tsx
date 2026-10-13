@@ -285,7 +285,6 @@ export function CutoutCorner({
 }: CutoutCornerProps) {
 	return (
 		<>
-			{/* biome-ignore lint/a11y/noSvgWithoutTitle: decorative corner mask; hidden from AT via aria-hidden */}
 			<svg
 				aria-hidden
 				className={cn(className)}

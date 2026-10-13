@@ -32,21 +32,21 @@ export default function CrowdCanvas({
 		// UTILS
 		const randomRange = (min: number, max: number) =>
 			min + Math.random() * (max - min);
-		// biome-ignore lint/suspicious/noExplicitAny: GSAP animation types not portable
+		// eslint-disable-next-line @typescript-eslint/no-explicit-any -- GSAP animation types not portable
 		const randomIndex = (array: any[]) => randomRange(0, array.length) | 0;
-		// biome-ignore lint/suspicious/noExplicitAny: GSAP animation types not portable
+		// eslint-disable-next-line @typescript-eslint/no-explicit-any -- GSAP animation types not portable
 		const removeFromArray = (array: any[], i: number) => array.splice(i, 1)[0];
-		// biome-ignore lint/suspicious/noExplicitAny: GSAP animation types not portable
+		// eslint-disable-next-line @typescript-eslint/no-explicit-any -- GSAP animation types not portable
 		const removeItemFromArray = (array: any[], item: any) =>
 			removeFromArray(array, array.indexOf(item));
-		// biome-ignore lint/suspicious/noExplicitAny: GSAP animation types not portable
+		// eslint-disable-next-line @typescript-eslint/no-explicit-any -- GSAP animation types not portable
 		const removeRandomFromArray = (array: any[]) =>
 			removeFromArray(array, randomIndex(array));
-		// biome-ignore lint/suspicious/noExplicitAny: GSAP animation types not portable
+		// eslint-disable-next-line @typescript-eslint/no-explicit-any -- GSAP animation types not portable
 		const getRandomFromArray = (array: any[]) => array[randomIndex(array) | 0];
 
 		// TWEEN FACTORIES
-		// biome-ignore lint/suspicious/noExplicitAny: GSAP animation types not portable
+		// eslint-disable-next-line @typescript-eslint/no-explicit-any -- GSAP animation types not portable
 		const resetPeep = ({ stage, peep }: { stage: any; peep: any }) => {
 			const direction = Math.random() > 0.5 ? 1 : -1;
 			const offsetY = 100 - 250 * gsap.parseEase("power2.in")(Math.random());
@@ -77,12 +77,12 @@ export default function CrowdCanvas({
 
 		const normalWalk = ({
 			peep,
-			// biome-ignore lint/correctness/noUnusedFunctionParameters: nested destructure, used via startX/startY/endX
+			// eslint-disable-next-line @typescript-eslint/no-unused-vars -- nested destructure, used via startX/startY/endX
 			props: { startX, startY, endX },
 		}: {
-			// biome-ignore lint/suspicious/noExplicitAny: GSAP animation types not portable
+			// eslint-disable-next-line @typescript-eslint/no-explicit-any -- GSAP animation types not portable
 			peep: any;
-			// biome-ignore lint/suspicious/noExplicitAny: GSAP animation types not portable
+			// eslint-disable-next-line @typescript-eslint/no-explicit-any -- GSAP animation types not portable
 			props: any;
 		}) => {
 			const xDuration = 10;
@@ -121,13 +121,13 @@ export default function CrowdCanvas({
 			rect: number[];
 			width: number;
 			height: number;
-			// biome-ignore lint/suspicious/noExplicitAny: GSAP timeline type not portable
+			// eslint-disable-next-line @typescript-eslint/no-explicit-any -- GSAP timeline type not portable
 			drawArgs: any[];
 			x: number;
 			y: number;
 			anchorY: number;
 			scaleX: number;
-			// biome-ignore lint/suspicious/noExplicitAny: GSAP timeline type not portable
+			// eslint-disable-next-line @typescript-eslint/no-explicit-any -- GSAP timeline type not portable
 			walk: any;
 			setRect: (rect: number[]) => void;
 			render: (ctx: CanvasRenderingContext2D) => void;

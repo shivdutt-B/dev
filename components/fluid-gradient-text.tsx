@@ -48,7 +48,6 @@ export function FluidGradientText({
 
 	return (
 		<>
-			{/* biome-ignore lint/a11y/noStaticElementInteractions: decorative gradient, mouse-only effect */}
 			<div
 				className="relative size-full overflow-hidden"
 				// after:absolute after:bottom-0 after:h-px after:w-full after:bg-current/15
