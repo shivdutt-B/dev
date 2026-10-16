@@ -6,6 +6,7 @@ export const experiences: Experience[] = [
 	{
 		company: "ByteHint",
 		role: "Full Stack Engineer",
+		logo: "/experience/bytehint.png",
 		url: "https://bytehint.com",
 		startDate: "Oct 25",
 		endDate: "Mar 26",
@@ -18,6 +19,7 @@ export const experiences: Experience[] = [
 	{
 		company: "Deeplure",
 		role: "DevOps Intern",
+		logo: "/experience/deeplure.png",
 		url: "https://deeplure.org",
 		startDate: "Aug 25",
 		endDate: "Sep 25",
@@ -30,7 +32,9 @@ export const experiences: Experience[] = [
 	{
 		company: "Autonoms",
 		role: "Co-Founder & Full Stack Engineer",
-		url: "#",
+		logo: "/experience/autonoms.png",
+		// No public site yet: set `url` and the name, logo and link icon
+		// become clickable automatically.
 		startDate: "Sep 24",
 		endDate: "Oct 24",
 		achievements: [

@@ -1,4 +1,6 @@
 import { Column, Row, Text } from "@once-ui-system/core";
+import { ExternalLink } from "lucide-react";
+import Image from "next/image";
 import type { ReactNode } from "react";
 
 function formatDateRange(start: string, end?: string): string {
@@ -29,6 +31,8 @@ function withMetrics(text: string): ReactNode[] {
 export interface Experience {
 	company: string;
 	role: string;
+	/** Public path of the company logo, e.g. "/experience/bytehint.png". */
+	logo?: string;
 	url?: string;
 	startDate: string;
 	endDate?: string;
@@ -37,6 +41,28 @@ export interface Experience {
 
 interface ExperienceBlockProps {
 	experiences: Experience[];
+}
+
+/**
+ * The company logos are black artwork on transparent PNGs, so they sit on a
+ * light chip: that keeps the mark legible against the cream page *and* in dark
+ * mode, where a bare black glyph would vanish. `object-contain` (rather than
+ * the `object-cover` used for photos) because these marks have different aspect
+ * ratios and cropping would cut the wordmarks.
+ */
+function CompanyLogo({ src }: { src: string }) {
+	return (
+		<div className="size-[48px] shrink-0 overflow-hidden rounded-xl bg-white p-1.5 ring-1 ring-black/5">
+			<Image
+				src={src}
+				alt=""
+				width={48}
+				height={48}
+				className="size-full object-contain"
+				unoptimized
+			/>
+		</div>
+	);
 }
 
 export function ExperienceBlock({ experiences }: ExperienceBlockProps) {
@@ -52,27 +78,54 @@ export function ExperienceBlock({ experiences }: ExperienceBlockProps) {
 						className="rounded-2xl"
 					>
 						<Row fillWidth center gap={0.65} className="overflow-hidden">
+							{exp.logo &&
+								(exp.url ? (
+									<a
+										href={exp.url}
+										target="_blank"
+										rel="noopener noreferrer"
+										aria-label={`Visit ${exp.company}`}
+										className="shrink-0"
+									>
+										<CompanyLogo src={exp.logo} />
+									</a>
+								) : (
+									<CompanyLogo src={exp.logo} />
+								))}
 							<Column
 								fillWidth
 								vertical="center"
 								horizontal="start"
 								className="min-w-0"
 							>
-								<Text className="font-body font-medium text-lg">
-									{exp.url ? (
-										<a
-											href={exp.url}
-											target="_blank"
-											rel="noopener noreferrer"
-											aria-label={`Visit ${exp.company}`}
-											className="text-foreground/80 underline-offset-4 transition-colors duration-200 hover:text-foreground hover:underline"
-										>
-											{exp.company}
-										</a>
-									) : (
-										<span className="text-foreground/80">{exp.company}</span>
+								<Row gap={0.5} center>
+									<Text className="font-body font-medium text-lg">
+										{exp.url ? (
+											<a
+												href={exp.url}
+												target="_blank"
+												rel="noopener noreferrer"
+												aria-label={`Visit ${exp.company}`}
+												className="text-foreground/80 underline-offset-4 transition-colors duration-200 hover:text-foreground hover:underline!"
+											>
+												{exp.company}
+											</a>
+										) : (
+											<span className="text-foreground/80">
+												{exp.company}
+											</span>
+										)}
+									</Text>
+									{exp.url && (
+										<span aria-hidden>
+											<ExternalLink
+												size={15}
+												strokeWidth={1}
+												className="text-muted-foreground"
+											/>
+										</span>
 									)}
-								</Text>
+								</Row>
 								<span
 									className="pr-15.5 font-body font-normal text-md text-muted-foreground"
 									style={{
