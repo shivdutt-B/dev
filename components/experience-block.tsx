@@ -1,5 +1,5 @@
-import { Column, Media, Row, Text } from "@once-ui-system/core";
-import { ExternalLink } from "lucide-react";
+import { Column, Row, Text } from "@once-ui-system/core";
+import type { ReactNode } from "react";
 
 function formatDateRange(start: string, end?: string): string {
 	const fmt = (d: string) => {
@@ -9,14 +9,30 @@ function formatDateRange(start: string, end?: string): string {
 	return `${fmt(start)} - ${end ? fmt(end) : "Now"}`;
 }
 
+/**
+ * Achievement copy marks its key metrics with **double asterisks**; this renders
+ * them emphasised. Keeping the markup in the content file means the numbers
+ * stay with the words describing them.
+ */
+function withMetrics(text: string): ReactNode[] {
+	return text.split(/\*\*(.+?)\*\*/g).map((part, i) =>
+		i % 2 === 1 ? (
+			<span key={`${i}-${part}`} className="font-semibold text-foreground">
+				{part}
+			</span>
+		) : (
+			part
+		),
+	);
+}
+
 export interface Experience {
 	company: string;
 	role: string;
-	logo?: string;
 	url?: string;
 	startDate: string;
 	endDate?: string;
-	invert?: boolean;
+	achievements?: string[];
 }
 
 interface ExperienceBlockProps {
@@ -27,81 +43,75 @@ export function ExperienceBlock({ experiences }: ExperienceBlockProps) {
 	return (
 		<Column fillWidth fitHeight gap={1}>
 			{experiences.map((exp) => (
-				<Row
-					key={exp.company}
-					fillWidth
-					fitHeight
-					horizontal="between"
-					vertical="end"
-					className="rounded-2xl"
-				>
-					<Row fillWidth center gap={0.65} className="overflow-hidden">
-						<Media
-							src={
-								exp.logo ??
-								`https://www.google.com/s2/favicons?domain=${new URL(exp.url ?? "https://example.com").hostname}&sz=64`
-							}
-							width={3}
-							height={3}
-							minWidth={3}
-							minHeight={3}
-							unoptimized
-							maxWidth={3}
-							maxHeight={3}
-							className={`overflow-hidden rounded-xl ${exp.invert ? "invert-100" : ""}`}
-						/>
-						<Column
-							fillWidth
-							vertical="center"
-							horizontal="start"
-							className="min-w-0"
-						>
-							<Row gap={0.5} center>
-								<Text className="font-body font-medium text-foreground/80 text-lg">
-									{exp.company}
-								</Text>
-								{exp.url && (
-									<a
-										href={exp.url}
-										target="_blank"
-										rel="noopener noreferrer"
-										aria-label="Visit company website"
-										className="text-foreground"
-									>
-										<ExternalLink
-											size={15}
-											strokeWidth={1}
-											className="cursor-pointer stroke-foreground text-foreground"
-										/>
-									</a>
-								)}
-							</Row>
-							<span
-								className="pr-15.5 font-body font-normal text-md text-muted-foreground"
-								style={{
-									display: "block",
-									width: "100%",
-									overflow: "hidden",
-									textOverflow: "ellipsis",
-									whiteSpace: "nowrap",
-								}}
-							>
-								{exp.role}
-							</span>
-						</Column>
-					</Row>
+				<Column key={exp.company} fillWidth fitHeight gap={0.75}>
 					<Row
-						vertical="center"
-						horizontal="end"
 						fillWidth
-						fillHeight
-						s={{ hide: true }}
+						fitHeight
+						horizontal="between"
+						vertical="end"
+						className="rounded-2xl"
 					>
-						<Text className="font-body font-normal text-md text-muted-foreground">
-							{formatDateRange(exp.startDate, exp.endDate)}
-						</Text>
+						<Row fillWidth center gap={0.65} className="overflow-hidden">
+							<Column
+								fillWidth
+								vertical="center"
+								horizontal="start"
+								className="min-w-0"
+							>
+								<Text className="font-body font-medium text-lg">
+									{exp.url ? (
+										<a
+											href={exp.url}
+											target="_blank"
+											rel="noopener noreferrer"
+											aria-label={`Visit ${exp.company}`}
+											className="text-foreground/80 underline-offset-4 transition-colors duration-200 hover:text-foreground hover:underline"
+										>
+											{exp.company}
+										</a>
+									) : (
+										<span className="text-foreground/80">{exp.company}</span>
+									)}
+								</Text>
+								<span
+									className="pr-15.5 font-body font-normal text-md text-muted-foreground"
+									style={{
+										display: "block",
+										width: "100%",
+										overflow: "hidden",
+										textOverflow: "ellipsis",
+										whiteSpace: "nowrap",
+									}}
+								>
+									{exp.role}
+								</span>
+							</Column>
+						</Row>
+						<Row
+							vertical="center"
+							horizontal="end"
+							fillWidth
+							fillHeight
+							s={{ hide: true }}
+						>
+							<Text className="font-body font-normal text-md text-muted-foreground">
+								{formatDateRange(exp.startDate, exp.endDate)}
+							</Text>
+						</Row>
 					</Row>
-				</Row>
+					{exp.achievements && exp.achievements.length > 0 && (
+						<ul className="flex list-disc flex-col gap-1 pl-4">
+							{exp.achievements.map((achievement) => (
+								<li
+									key={achievement}
+									className="font-body font-normal text-md text-muted-foreground"
+								>
+									{withMetrics(achievement)}
+								</li>
+							))}
+						</ul>
+					)}
+				</Column>
 			))}
 		</Column>
 	);

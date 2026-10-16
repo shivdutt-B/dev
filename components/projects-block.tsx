@@ -1,13 +1,16 @@
 import { Column, Row, Text } from "@once-ui-system/core";
-import { ExternalLink } from "lucide-react";
+import { CirclePlay, CodeXml, ExternalLink } from "lucide-react";
 import Image from "next/image";
 
 export interface Projects {
 	title: string;
 	description: string;
 	imageUrl?: string;
+	screenshots?: string[];
+	technologies?: string[];
 	repoUrl?: string;
 	liveUrl?: string;
+	youtubeUrl?: string;
 	date: Date | string;
 	invert?: boolean;
 }
@@ -125,6 +128,34 @@ export function ProjectsBlock({ projects = [] }: ProjectsBlockProps) {
 										aria-label="View live project"
 									>
 										<ExternalLink
+											size={15}
+											strokeWidth={1}
+											className="cursor-pointer stroke-foreground text-foreground"
+										/>
+									</a>
+								)}
+								{exp.repoUrl && (
+									<a
+										href={exp.repoUrl}
+										target="_blank"
+										rel="noopener noreferrer"
+										aria-label="View source on GitHub"
+									>
+										<CodeXml
+											size={15}
+											strokeWidth={1}
+											className="cursor-pointer stroke-foreground text-foreground"
+										/>
+									</a>
+								)}
+								{exp.youtubeUrl && (
+									<a
+										href={exp.youtubeUrl}
+										target="_blank"
+										rel="noopener noreferrer"
+										aria-label="Watch the demo on YouTube"
+									>
+										<CirclePlay
 											size={15}
 											strokeWidth={1}
 											className="cursor-pointer stroke-foreground text-foreground"

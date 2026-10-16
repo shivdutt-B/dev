@@ -23,11 +23,15 @@ export default function ProjectsSection({ id }: { id: string }) {
 			</Column>
 			<Flex fillWidth marginTop={1}>
 				<HoverExpand_001
-					images={projectsData.map((p) => ({
-						src: p.imageUrl ?? "",
-						alt: p.title,
-						code: p.title,
-					}))}
+					images={projectsData.flatMap((p) =>
+						(p.screenshots ?? [p.imageUrl])
+							.filter((src): src is string => Boolean(src))
+							.map((src, i) => ({
+								src,
+								alt: `${p.title} — screenshot ${i + 1}`,
+								code: p.title,
+							})),
+					)}
 				/>{" "}
 			</Flex>{" "}
 			<Flex fillWidth marginTop={1}>

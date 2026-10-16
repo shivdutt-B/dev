@@ -1,6 +1,7 @@
 import { Flex } from "@once-ui-system/core";
 import type { TCountryCode } from "countries-list";
 import { DottedMap, type Marker } from "@/components/dotted-map";
+import { profile } from "@/content/profile";
 
 type MyMarker = Marker & {
 	overlay: {
@@ -11,10 +12,10 @@ type MyMarker = Marker & {
 
 const markers: MyMarker[] = [
 	{
-		lat: 22.2728,
-		lng: 73.1984,
+		lat: 18.5204,
+		lng: 73.8567,
 		size: 1,
-		overlay: { countryCode: "IN", label: "Vadodara" },
+		overlay: { countryCode: "IN", label: `${profile.city}` },
 	},
 ];
 
@@ -27,8 +28,8 @@ export default function MapSection({ id }: { id: string }) {
 				renderMarkerOverlay={({ marker, x, y, r }) => {
 					const { label } = marker.overlay;
 					const fontSize = r * 2.5;
-					const pillH = r * 5.5;
-					const pillW = label.length * (fontSize * 0.62) + r * 1;
+					const pillH = r * 4;
+					const pillW = label.length * (fontSize * 0.70) + r * 1;
 					const pillX = x + r + r * 1.8;
 					const pillY = y - pillH / 2;
 					return (

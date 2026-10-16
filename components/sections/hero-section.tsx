@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 import { Inline } from "@/components/inline";
 import PremiumButton from "@/components/premium-button";
 import { pfpOverlays } from "@/content/pfp-overlays";
+import { profile } from "@/content/profile";
 import { socials } from "@/content/socials";
 
 const pfpDurations = pfpOverlays.map(() => 3000);
@@ -52,8 +53,8 @@ export default function HeroSection({ id }: { id: string }) {
         </div>
         <div className="size-[128px] overflow-hidden rounded-2xl">
           <Image
-            src="https://i.pinimg.com/736x/bf/d9/8c/bfd98c0376634716e58cabeea9fbcd5d.jpg"
-            alt=""
+            src="/me.png"
+            alt={profile.name}
             width={128}
             height={128}
             className="size-full object-cover"
@@ -66,9 +67,9 @@ export default function HeroSection({ id }: { id: string }) {
         style={{ fontWeight: "500" }}
       >
         <>
-          Hi I'm Divyanshu Dhruv — upcoming intern at{" "}
+          Hi I'm {profile.name} —{" "}
           <span className="text-muted-foreground">
-            Dopler. Previously at Next Bench.
+            {profile.role}, based in {profile.location}.
           </span>
         </>
       </Inline>
@@ -77,12 +78,7 @@ export default function HeroSection({ id }: { id: string }) {
         onBackground="neutral-weak"
         className="font-medium opacity-70"
       >
-        <b>
-          Hi lol, I am an 18 y/o developer who is passionate about building
-          products that solve real-world problems. I enjoy working on end-to-end
-          projects, but I thrive when I can get my hands dirty with both code
-          and pixels. I make music too.
-        </b>
+        <b>{profile.greeting}</b>
       </Text>
       <Flex
         fillWidth

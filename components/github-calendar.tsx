@@ -215,7 +215,10 @@ export function GitHubCalendar({
 	});
 
 	const { resolvedTheme } = useTheme();
-	const themes = resolvedTheme === "light" ? COLOR_THEMES_LIGHT : COLOR_THEMES;
+	// Default to the light palette: resolvedTheme is undefined until next-themes
+	// mounts, and the loading skeleton renders in that window. Falling back to
+	// dark painted near-black slots on a white page.
+	const themes = resolvedTheme === "dark" ? COLOR_THEMES : COLOR_THEMES_LIGHT;
 	const palette = colors ?? themes[colorScheme] ?? themes.green;
 
 	const { data, loading, error, selectedYear, setSelectedYear } =
@@ -420,7 +423,7 @@ export function ContributionLegend({
 			return `${Math.max(3, Math.floor(cellSize / 3))}px`;
 		return "2px";
 	})();
-	const themes = resolvedTheme === "light" ? COLOR_THEMES_LIGHT : COLOR_THEMES;
+	const themes = resolvedTheme === "dark" ? COLOR_THEMES : COLOR_THEMES_LIGHT;
 	const palette = colors ?? themes[colorScheme] ?? themes.green;
 	return (
 		<div

@@ -43,7 +43,11 @@ export function CalendarSkeleton({
 				<div className="absolute top-0 flex gap-10" style={{ left: LEFT }}>
 					{Array.from({ length: Math.ceil(skeletonWeeksCount / 4.3) }).map(
 						(_, i) => (
-							<span key={i} className="h-3.5 w-7 rounded bg-zinc-800" />
+							<span
+								key={i}
+								className="h-3.5 w-7 rounded"
+								style={{ backgroundColor: palette[0] }}
+							/>
 						),
 					)}
 				</div>

@@ -181,3 +181,15 @@
 body {
 	overflow-x: hidden;
 }
+
+/* The GitHub activity grid draws its own always-visible scrollbar (see
+   components/ui/horizontal-scroll.tsx). The platform scrollbar is hidden here:
+   on macOS `overflow-x: auto` only offers an overlay bar that fades away and
+   reserves no space, so it cannot be styled into an always-visible one, and it
+   would otherwise double up with the custom scrollbar. */
+.scrollbar-hidden {
+	scrollbar-width: none;
+}
+.scrollbar-hidden::-webkit-scrollbar {
+	display: none;
+}
