@@ -100,7 +100,7 @@ function ProjectCardItem({
 
 	return (
 		<CutoutCard className={cutoutCardSurfaceClassName}>
-			<CutoutCardMedia className="h-72 w-full">
+			<CutoutCardMedia className="aspect-video w-full">
 				{images.map((src, i) => (
 					<CutoutCardImage
 						alt={`${project.title} — screenshot ${i + 1}`}
@@ -191,7 +191,7 @@ function ProjectCard() {
 
 	return (
 		<>
-			<div className="grid grid-cols-1 gap-[0.5rem] md:grid-cols-2">
+			<div className="flex flex-col gap-[0.5rem]">
 				{featuredProjects.map((project) => (
 					<ProjectCardItem
 						key={project.title}

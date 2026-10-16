@@ -1,4 +1,4 @@
-import { Column, Flex } from "@once-ui-system/core";
+import { Column } from "@once-ui-system/core";
 import { ExperienceBlock } from "@/components/experience-block";
 import { ActionRow } from "@/components/section-ui/action-row";
 import {
@@ -6,7 +6,6 @@ import {
 	SectionRoot,
 	SectionText,
 } from "@/components/section-ui/section-heading";
-import SVGMarqueeImg from "@/components/svg-marquee/svg-marquee-img";
 import { education, experiences } from "@/content/experiences";
 
 export default function ExperienceSection({ id }: { id: string }) {
@@ -22,9 +21,6 @@ export default function ExperienceSection({ id }: { id: string }) {
 				<hr />
 				<ExperienceBlock experiences={education} />
 			</Column>
-			<Flex s={{ hide: true }} fillWidth fitHeight>
-				<SVGMarqueeImg />
-			</Flex>
 		</SectionRoot>
 	);
 }
