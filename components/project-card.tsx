@@ -2,122 +2,209 @@
 
 import {
 	CutoutCard,
-	CutoutCardAction,
 	CutoutCardContent,
-	CutoutCardFooter,
 	CutoutCardImage,
-	CutoutCardInsetLabel,
 	CutoutCardMedia,
 	CutoutCardOverlay,
-	CutoutCardPin,
-	CutoutCorner,
 	useCutoutContentStaggerVariants,
 } from "@/components/skiper-ui/cutout-card";
 import { cutoutCardSurfaceClassName } from "@/components/skiper-ui/cutout-card-tokens";
-import { ExternalLink } from "lucide-react";
+import { cn } from "@/lib/utils";
+import { CirclePlay, CodeXml, ExternalLink, X } from "lucide-react";
 import * as m from "motion/react-m";
-import { projectsData } from "@/content/projects";
+import { useEffect, useState } from "react";
+import { projectsData } from "@/content/projects";	
+
+const SLIDE_INTERVAL_MS = 3500;
 
 // Deterministic order. This previously shuffled with Math.random() inside a
 // useState initializer, which runs on both the server and the client — the two
 // renders disagreed and React logged a hydration mismatch on every load.
 const featuredProjects = projectsData.slice(0, 6);
 
-function ProjectCard() {
-	const stagger = useCutoutContentStaggerVariants();
+interface LightboxState {
+	src: string;
+	alt: string;
+}
+
+function Lightbox({ state, onClose }: { state: LightboxState; onClose: () => void }) {
+	useEffect(() => {
+		const onKey = (event: KeyboardEvent) => {
+			if (event.key === "Escape") onClose();
+		};
+		window.addEventListener("keydown", onKey);
+		return () => window.removeEventListener("keydown", onKey);
+	}, [onClose]);
 
 	return (
-		<div className="grid grid-cols-1 gap-2 md:grid-cols-2 lg:grid-cols-2">
-			{featuredProjects.map((project) => (
-				<CutoutCard key={project.title} className={cutoutCardSurfaceClassName}>
-					<CutoutCardMedia className="h-72 w-full">
-						<CutoutCardImage
-							alt={project.title}
-							src={project.imageUrl ?? ""}
-							unoptimized
-							className="scale-110"
-						/>
-						{/* <CutoutCardPin className="top-0 right-0 rounded-bl-[16px] bg-primary px-6 py-3 font-semibold text-primary text-sm ring-1 ring-border/30 bg-accent">
-              New
-              <CutoutCorner
-                className="absolute top-0 -left-[23px] -rotate-90 text-primary"
-                size={24}
-              />
-              <CutoutCorner
-                className="absolute right-0 -bottom-[23px] -rotate-90 text-primary"
-                size={24}
-              />
-            </CutoutCardPin> */}
-						<CutoutCardOverlay />
-						<CutoutCardInsetLabel className="bottom-0 left-0 rounded-tr-[20px] bg-stone-50 px-5 py-3 dark:bg-stone-900">
-							<span className="font-semibold text-[11px] text-stone-500 uppercase tracking-widest">
-								{project.date instanceof Date
-									? project.date.toLocaleDateString("en-US", {
-											month: "short",
-											year: "numeric",
-											timeZone: "UTC",
-										})
-									: project.date}
-							</span>
-							<CutoutCorner className="absolute -right-[31px] -bottom-px rotate-90 text-stone-50 dark:text-stone-900" />
-							<CutoutCorner className="absolute -top-[31px] -left-px rotate-90 text-stone-50 dark:text-stone-900" />
-						</CutoutCardInsetLabel>
-					</CutoutCardMedia>
-					<CutoutCardContent>
-						<m.div
-							variants={stagger.container}
-							initial="hidden"
-							whileInView="show"
-							viewport={{ once: true }}
-							className="space-y-3"
-						>
-							<m.h3
-								variants={stagger.item}
-								className="font-semibold text-lg tracking-tight"
-							>
-								{project.title}
-							</m.h3>
-							<m.p
-								variants={stagger.item}
-								className="line-clamp-2 text-muted-foreground text-sm"
-							>
-								{project.description}
-							</m.p>
-						</m.div>
-					</CutoutCardContent>
-					<CutoutCardFooter className="px-6 pb-6">
-						<m.div
-							variants={stagger.container}
-							initial="hidden"
-							whileInView="show"
-							viewport={{ once: true }}
-							className="flex items-center gap-2 text-muted-foreground text-xs"
-						>
-							<m.span variants={stagger.item}>
-								{project.date instanceof Date ? "Completed" : "Active"}
-							</m.span>
-							<m.span variants={stagger.item}>&middot;</m.span>
-							<m.span variants={stagger.item}>
-								{project.repoUrl ? project.repoUrl.split("/").pop() : "Private"}
-							</m.span>
-						</m.div>
-					</CutoutCardFooter>
-					{project.repoUrl && (
-						<CutoutCardAction className="right-6 bottom-20">
-							<a
-								href={project.repoUrl}
-								target="_blank"
-								rel="noopener noreferrer"
-								className="flex items-center gap-1.5 rounded-full border bg-background px-4 py-2 font-medium text-xs shadow-xs transition-colors hover:bg-accent"
-							>
-								<ExternalLink className="size-3.5" />
-								View Code
-							</a>
-						</CutoutCardAction>
-					)}
-				</CutoutCard>
-			))}
+		<div
+			aria-label={state.alt}
+			aria-modal="true"
+			className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-[1rem] backdrop-blur-sm"
+			onClick={onClose}
+			role="dialog"
+		>
+			<button
+				aria-label="Close"
+				className="absolute top-[1rem] right-[1rem] cursor-pointer rounded-full bg-white/10 p-[0.5rem] text-white transition-colors hover:bg-white/25"
+				onClick={onClose}
+				type="button"
+			>
+				<X className="size-5" />
+			</button>
+			{/* A plain <img>, not next/image: `fill` stretches the element to the whole
+			    box, which would swallow clicks in the letterboxed space around the
+			    image instead of letting them reach the backdrop. */}
+			{/* eslint-disable-next-line @next/next/no-img-element */}
+			<img
+				alt={state.alt}
+				className="max-h-[85vh] max-w-[90vw] rounded-[12px] object-contain shadow-2xl"
+				onClick={(event) => event.stopPropagation()}
+				src={state.src}
+			/>
 		</div>
+	);
+}
+
+function ProjectCardItem({
+	project,
+	paused,
+	onExpand,
+}: {
+	project: (typeof featuredProjects)[number];
+	paused: boolean;
+	onExpand: (state: LightboxState) => void;
+}) {
+	const stagger = useCutoutContentStaggerVariants();
+	const images = [project.imageUrl, ...(project.screenshots ?? [])].filter(
+		(src): src is string => Boolean(src),
+	);
+	const [index, setIndex] = useState(0);
+
+	useEffect(() => {
+		if (paused || images.length < 2) return;
+		const timer = setInterval(
+			() => setIndex((current) => (current + 1) % images.length),
+			SLIDE_INTERVAL_MS,
+		);
+		return () => clearInterval(timer);
+	}, [paused, images.length]);
+
+	const links = [
+		{ href: project.liveUrl, label: "Live", icon: ExternalLink },
+		{ href: project.repoUrl, label: "Code", icon: CodeXml },
+		{ href: project.youtubeUrl, label: "Demo", icon: CirclePlay },
+	].filter((link) => Boolean(link.href));
+
+	const active = images[index] ?? images[0];
+
+	return (
+		<CutoutCard className={cutoutCardSurfaceClassName}>
+			<CutoutCardMedia className="h-72 w-full">
+				{images.map((src, i) => (
+					<CutoutCardImage
+						alt={`${project.title} — screenshot ${i + 1}`}
+						className={cn(
+							"transition-all duration-700",
+							i === index ? "opacity-100" : "opacity-0",
+						)}
+						key={src}
+						src={src}
+						unoptimized
+					/>
+				))}
+				<CutoutCardOverlay />
+				<button
+					aria-label={`Expand ${project.title} screenshot`}
+					className="absolute inset-0 cursor-zoom-in"
+					onClick={() =>
+						onExpand({ src: active, alt: `${project.title} screenshot` })
+					}
+					type="button"
+				/>
+				{images.length > 1 && (
+					<div className="absolute bottom-[1rem] left-1/2 flex -translate-x-1/2 gap-1.5">
+						{images.map((src, i) => (
+							<button
+								aria-label={`Show image ${i + 1} of ${images.length}`}
+								className={cn(
+									"size-[0.5rem] cursor-pointer rounded-full transition-colors",
+									i === index ? "bg-white" : "bg-white/40 hover:bg-white/70",
+								)}
+								key={src}
+								onClick={() => setIndex(i)}
+								type="button"
+							/>
+						))}
+					</div>
+				)}
+			</CutoutCardMedia>
+			<CutoutCardContent>
+				<m.div
+					className="space-y-3"
+					initial="hidden"
+					variants={stagger.container}
+					viewport={{ once: true }}
+					whileInView="show"
+				>
+					<m.h3
+						className="font-semibold text-lg tracking-tight"
+						variants={stagger.item}
+					>
+						{project.title}
+					</m.h3>
+					<m.p
+						className="text-muted-foreground text-sm"
+						variants={stagger.item}
+					>
+						{project.description}
+					</m.p>
+				</m.div>
+				<m.div
+					className="mt-[1rem] flex flex-wrap gap-2"
+					initial="hidden"
+					variants={stagger.container}
+					viewport={{ once: true }}
+					whileInView="show"
+				>
+					{links.map(({ href, label, icon: Icon }) => (
+						<m.a
+							className="flex items-center gap-1.5 rounded-full border bg-background px-3 py-1.5 font-medium text-xs transition-colors hover:bg-accent"
+							href={href}
+							key={label}
+							rel="noopener noreferrer"
+							target="_blank"
+							variants={stagger.item}
+						>
+							<Icon className="size-3.5" />
+							{label}
+						</m.a>
+					))}
+				</m.div>
+			</CutoutCardContent>
+		</CutoutCard>
+	);
+}
+
+function ProjectCard() {
+	const [lightbox, setLightbox] = useState<LightboxState | null>(null);
+
+	return (
+		<>
+			<div className="grid grid-cols-1 gap-[0.5rem] md:grid-cols-2">
+				{featuredProjects.map((project) => (
+					<ProjectCardItem
+						key={project.title}
+						onExpand={setLightbox}
+						paused={lightbox !== null}
+						project={project}
+					/>
+				))}
+			</div>
+			{lightbox && (
+				<Lightbox onClose={() => setLightbox(null)} state={lightbox} />
+			)}
+		</>
 	);
 }
 
