@@ -4,6 +4,8 @@ import Image from "next/image";
 
 export interface Projects {
 	title: string;
+	/** Short, one-line pitch shown on the collapsed card. Falls back to `description`. */
+	summary?: string;
 	description: string;
 	imageUrl?: string;
 	screenshots?: string[];

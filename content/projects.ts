@@ -6,6 +6,8 @@ import type { Projects } from "@/components/projects-block";
 export const projectsData: Projects[] = [
 	{
 		title: "Gorr",
+		summary:
+			"One-click deployments with live build logs and real-time monitoring, built on AWS ECS.",
 		description:
 			"A cloud-based application deployment platform that enables one-click deployments, real-time monitoring, and live log streaming, powered by AWS S3 & ECS. Architected a microservices-based deployment platform with live build monitoring, & dynamic domain routing, handling 100+ concurrent deployments using AWS ECS. Automatically fetches source code from GitHub and intelligently detects the project framework (React.js, Next.js, Vue.js, etc.) to configure the appropriate build and deployment pipeline. Engineered a live deployment log viewer using Socket.IO & Redis, allowing users to monitor application deployments in real time with ≤100ms latency.",
 		imageUrl: "/projects/gorr.png",
@@ -34,6 +36,8 @@ export const projectsData: Projects[] = [
 	},
 	{
 		title: "Heimdall",
+		summary:
+			"Keeps backend servers awake and tracks uptime in real time, eliminating cold starts.",
 		description:
 			"A server monitoring platform used by 25+ users that prevents servers hosted on Render, Railway, & Fly.io from shutting down due to inactivity by automatic pinging, eliminating cold starts while tracking real-time metrics. Architected an automated monitoring system that pings backend servers thousands of times daily, preventing servers from sleeping & eliminating 30–50 seconds of load delays. Engineered background task queues using BullMQ & Redis handling 7.5K+ jobs per day, while sending instant alerts if the server goes offline. Built a live monitoring dashboard with React & Recharts & implemented intelligent caching using Recoil, reducing redundant API calls by 50%.",
 		imageUrl: "/projects/heimdall.png",

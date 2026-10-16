@@ -80,6 +80,7 @@ function ProjectCardItem({
 		(src): src is string => Boolean(src),
 	);
 	const [index, setIndex] = useState(0);
+	const [expanded, setExpanded] = useState(false);
 
 	useEffect(() => {
 		if (paused || images.length < 2) return;
@@ -100,7 +101,7 @@ function ProjectCardItem({
 
 	return (
 		<CutoutCard className={cutoutCardSurfaceClassName}>
-			<CutoutCardMedia className="aspect-video w-full">
+			<CutoutCardMedia className="h-72 w-full">
 				{images.map((src, i) => (
 					<CutoutCardImage
 						alt={`${project.title} — screenshot ${i + 1}`}
@@ -154,14 +155,47 @@ function ProjectCardItem({
 						{project.title}
 					</m.h3>
 					<m.p
-						className="text-muted-foreground text-sm"
+						className={cn(
+							"text-lg text-muted-foreground",
+							project.summary && "font-[450]",
+							!expanded && !project.summary && "line-clamp-3",
+						)}
 						variants={stagger.item}
 					>
-						{project.description}
+						{project.summary ?? project.description}
 					</m.p>
+					{expanded && project.summary && (
+						// Own initial/animate: the card's whileInView already ran
+						// (`once: true`), so an inherited "hidden" would never resolve.
+						<m.p
+							animate="show"
+							className="text-md text-muted-foreground"
+							initial="hidden"
+							variants={stagger.item}
+						>
+							{project.description}
+						</m.p>
+					)}
 				</m.div>
 				<m.div
-					className="mt-[1rem] flex flex-wrap gap-2"
+					className="mt-3"
+					initial="hidden"
+					variants={stagger.container}
+					viewport={{ once: true }}
+					whileInView="show"
+				>
+					<m.button
+						aria-expanded={expanded}
+						className="cursor-pointer font-medium text-sm text-muted-foreground underline-offset-4 transition-colors hover:text-foreground hover:underline"
+						onClick={() => setExpanded((value) => !value)}
+						type="button"
+						variants={stagger.item}
+					>
+						{expanded ? "Read less" : "Read more"}
+					</m.button>
+				</m.div>
+				<m.div
+					className="mt-5 flex flex-wrap gap-2"
 					initial="hidden"
 					variants={stagger.container}
 					viewport={{ once: true }}
@@ -191,7 +225,7 @@ function ProjectCard() {
 
 	return (
 		<>
-			<div className="flex flex-col gap-[0.5rem]">
+			<div className="grid grid-cols-1 items-start gap-2 md:grid-cols-2">
 				{featuredProjects.map((project) => (
 					<ProjectCardItem
 						key={project.title}
