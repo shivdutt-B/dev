@@ -1,14 +1,7 @@
 "use client";
 
 import { cn } from "@/lib/utils";
-import {
-	ChevronLeft,
-	ChevronRight,
-	CirclePlay,
-	CodeXml,
-	ExternalLink,
-	X,
-} from "lucide-react";
+import { ChevronLeft, ChevronRight, Globe, X } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import Image from "next/image";
 import { useEffect, useState } from "react";
@@ -17,6 +10,32 @@ import { projectsData } from "@/content/projects";
 const SLIDE_INTERVAL_MS = 3500;
 
 const featuredProjects = projectsData.slice(0, 6);
+
+function GithubMark({ className }: { className?: string }) {
+	return (
+		<svg
+			aria-hidden="true"
+			className={className}
+			fill="currentColor"
+			viewBox="0 0 24 24"
+		>
+			<path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" />
+		</svg>
+	);
+}
+
+function YoutubeMark({ className }: { className?: string }) {
+	return (
+		<svg
+			aria-hidden="true"
+			className={className}
+			fill="currentColor"
+			viewBox="0 0 24 24"
+		>
+			<path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zm-13.953 9.382V8.432L15.818 12l-6.273 3.568z" />
+		</svg>
+	);
+}
 
 interface LightboxState {
 	src: string;
@@ -87,9 +106,9 @@ function ProjectCardItem({
 	}, [paused, images.length]);
 
 	const links = [
-		{ href: project.liveUrl, label: "Live", icon: ExternalLink },
-		{ href: project.repoUrl, label: "Code", icon: CodeXml },
-		{ href: project.youtubeUrl, label: "Demo", icon: CirclePlay },
+		{ href: project.liveUrl, label: "Live", icon: Globe },
+		{ href: project.repoUrl, label: "Code", icon: GithubMark },
+		{ href: project.youtubeUrl, label: "Demo", icon: YoutubeMark },
 	].filter((link) => Boolean(link.href));
 
 	const active = images[index] ?? images[0];
@@ -163,14 +182,14 @@ function ProjectCardItem({
 				)}
 			</div>
 
-			<div className="mt-5 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
+			<div className="mt-5 flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
 				<h3 className="font-display text-2xl font-medium tracking-tight md:text-3xl">
 					{project.title}
 				</h3>
 				<div className="flex flex-wrap gap-2">
 					{links.map(({ href, label, icon: Icon }) => (
 						<a
-							className="group/link flex items-center rounded-full bg-secondary px-3.5 py-1.5 font-medium text-xs transition-colors duration-200 hover:bg-foreground active:scale-95"
+							className="flex items-center gap-2 rounded-md bg-foreground px-2.5 py-1.25 no-underline transition-transform duration-200"
 							href={href}
 							key={label}
 							rel="noopener noreferrer"
@@ -179,8 +198,8 @@ function ProjectCardItem({
 							{/* Colour sits on this span, not the <a>: an unlayered
 							    `a { color: inherit }` in once-ui's reset outranks Tailwind's
 							    layered text-colour utilities on the anchor itself. */}
-							<span className="flex items-center gap-1.5 text-secondary-foreground transition-colors duration-200 group-hover/link:text-background">
-								<Icon className="size-3.5 transition-transform duration-200 group-hover/link:scale-110" />
+							<span className="flex items-center gap-2 text-sm font-medium text-white">
+								<Icon className="size-4" />
 								{label}
 							</span>
 						</a>
@@ -188,7 +207,7 @@ function ProjectCardItem({
 				</div>
 			</div>
 
-			<p className="mt-2 max-w-[60ch] text-base text-muted-foreground">
+			<p className="mt-4 max-w-[60ch] text-base text-muted-foreground">
 				{project.summary ?? project.description}
 			</p>
 
