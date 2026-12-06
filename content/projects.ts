@@ -1,4 +1,17 @@
-import type { Projects } from "@/components/projects-block";
+export interface Projects {
+	title: string;
+	/** Short, one-line pitch shown on the collapsed card. Falls back to `description`. */
+	summary?: string;
+	description: string;
+	imageUrl?: string;
+	screenshots?: string[];
+	technologies?: string[];
+	repoUrl?: string;
+	liveUrl?: string;
+	youtubeUrl?: string;
+	date: Date | string;
+	invert?: boolean;
+}
 
 // NOTE: `date` is required by the Projects type but no dates exist for these
 // projects yet — both are placeholders. Replace with a real date
