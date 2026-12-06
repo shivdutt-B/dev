@@ -80,8 +80,7 @@ export default function CrowdCanvas({
 
 		const normalWalk = ({
 			peep,
-			// eslint-disable-next-line @typescript-eslint/no-unused-vars -- nested destructure, used via startX/startY/endX
-			props: { startX, startY, endX },
+			props: { startY, endX },
 		}: {
 			// eslint-disable-next-line @typescript-eslint/no-explicit-any -- GSAP animation types not portable
 			peep: any;
@@ -299,28 +298,13 @@ export default function CrowdCanvas({
 				if (peep.walk) peep.walk.kill();
 			});
 		};
-	}, [src, rows, cols]);
+	}, [src, rows, cols, scale]);
 	return (
 		<canvas ref={canvasRef} className="absolute bottom-0 h-full w-full" />
 	);
 }
 
-const Skiper39 = () => {
-	return (
-		<div className="relative h-full w-full bg-white text-black">
-			<div className="absolute top-22 left-1/2 grid -translate-x-1/2 content-start justify-items-center gap-6 text-center text-black">
-				<span className="relative max-w-[12ch] text-xs uppercase leading-tight opacity-40 after:absolute after:top-full after:left-1/2 after:h-16 after:w-px after:bg-linear-to-b after:from-white after:to-black after:content-['']">
-					Croud Canvas
-				</span>
-			</div>
-			<div className="absolute bottom-0 h-full w-screen">
-				<CrowdCanvas src="/images/peeps/all-peeps.png" rows={15} cols={7} />
-			</div>
-		</div>
-	);
-};
-
-export { CrowdCanvas, Skiper39 };
+export { CrowdCanvas };
 
 /**
  * Skiper 39 Canvas_Landing_004 — React + Canvas

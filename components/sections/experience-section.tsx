@@ -1,6 +1,5 @@
 import { Column } from "@once-ui-system/core";
 import { ExperienceBlock } from "@/components/experience-block";
-import { ActionRow } from "@/components/section-ui/action-row";
 import {
 	SectionHeading,
 	SectionRoot,
@@ -13,7 +12,7 @@ export default function ExperienceSection({ id }: { id: string }) {
 		<SectionRoot id={id}>
 			<SectionHeading before="Work and" highlight="Education." />
 			<SectionText>
-				I've been fortunate to work with some incredible organizations and
+				I&apos;ve been fortunate to work with some incredible organizations and
 				contribute to building some cool stuff. Here are my work and education:
 			</SectionText>
 			<Column fillWidth gap={1} marginTop={1}>

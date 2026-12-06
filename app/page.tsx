@@ -61,7 +61,7 @@ export default function Home() {
               src="/images/peeps/all-peeps.png"
               rows={15}
               cols={7}
-              scale={0.7}
+              scale={0.75}
             />
           </Flex>
         </Flex>

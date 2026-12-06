@@ -3,22 +3,7 @@
 import { cn } from "@/lib/utils";
 import * as m from "motion/react-m";
 import type { RefObject } from "react";
-import type { CellShape, ContributionDay } from "./github-calendar";
-
-const MONTH_LABELS = [
-	"Jan",
-	"Feb",
-	"Mar",
-	"Apr",
-	"May",
-	"Jun",
-	"Jul",
-	"Aug",
-	"Sep",
-	"Oct",
-	"Nov",
-	"Dec",
-];
+import type { ContributionDay } from "./github-calendar";
 
 const DAY_LABELS = [
 	{ key: "sun", label: "" },

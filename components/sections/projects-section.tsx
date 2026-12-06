@@ -13,7 +13,7 @@ export default function ProjectsSection({ id }: { id: string }) {
 		<SectionRoot id={id}>
 			<SectionHeading before="Featured" highlight="projects." />
 			<SectionText>
-				Some of my favourite projects that I've worked on:
+				Some of my favourite projects that I&apos;ve worked on:
 			</SectionText>
 			<Flex fillWidth marginTop={1}>
 				<ProjectCard />

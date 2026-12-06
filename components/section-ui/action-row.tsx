@@ -1,4 +1,4 @@
-import { Flex, Text } from "@once-ui-system/core";
+import { Flex } from "@once-ui-system/core";
 import { Fragment } from "react";
 import PremiumButton from "@/components/premium-button";
 
@@ -18,7 +18,7 @@ type ActionRowProps = {
 export function ActionRow({ buttons }: ActionRowProps) {
 	return (
 		<Flex fitWidth marginTop={1} direction="row" vertical="center" gap={1} wrap>
-			{buttons.map((btn, i) => (
+			{buttons.map((btn) => (
 				<Fragment key={btn.text}>
 					<PremiumButton
 						text={btn.text}
