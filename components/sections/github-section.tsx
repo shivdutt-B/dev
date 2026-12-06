@@ -75,7 +75,7 @@ export default function GitHubSection({ id }: { id: string }) {
 						display={{ dayLabels: true }}
 					/>
 				</HorizontalScroll>
-				<Flex fillWidth horizontal="between" vertical="center" gap={1}>
+				<Flex fillWidth horizontal="between" vertical="center" wrap gap={1}>
 					<Text className="font-body font-normal text-md text-muted-foreground">
 						{total === null
 							? " "
