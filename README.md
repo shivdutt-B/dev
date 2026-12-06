@@ -1,4 +1,1 @@
-|                                                                                       |
-| ------------------------------------------------------------------------------------- |
-| <img width="500" height="auto" alt="divyanshudhruv" src="./public/og.png" /> |
-|                                                                                       |
+Live Here [shivdutt.dev](https://shivdutt.dev) 🎉🎉 
