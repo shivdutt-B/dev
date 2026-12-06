@@ -203,15 +203,20 @@ function ProjectCardItem({
 				>
 					{links.map(({ href, label, icon: Icon }) => (
 						<m.a
-							className="flex items-center gap-1.5 rounded-full border bg-background px-3 py-1.5 font-medium text-xs transition-colors hover:bg-accent"
+							className="group/link flex items-center rounded-full bg-secondary px-3.5 py-1.5 font-medium text-xs transition-colors duration-200 hover:bg-foreground active:scale-95"
 							href={href}
 							key={label}
 							rel="noopener noreferrer"
 							target="_blank"
 							variants={stagger.item}
 						>
-							<Icon className="size-3.5" />
-							{label}
+							{/* Colour sits on this span, not the <a>: an unlayered
+							    `a { color: inherit }` in once-ui's reset outranks Tailwind's
+							    layered text-colour utilities on the anchor itself. */}
+							<span className="flex items-center gap-1.5 text-secondary-foreground transition-colors duration-200 group-hover/link:text-background">
+								<Icon className="size-3.5 transition-transform duration-200 group-hover/link:scale-110" />
+								{label}
+							</span>
 						</m.a>
 					))}
 				</m.div>
