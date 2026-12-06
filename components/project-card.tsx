@@ -1,25 +1,21 @@
 "use client";
 
-import {
-	CutoutCard,
-	CutoutCardContent,
-	CutoutCardImage,
-	CutoutCardMedia,
-	CutoutCardOverlay,
-	useCutoutContentStaggerVariants,
-} from "@/components/skiper-ui/cutout-card";
-import { cutoutCardSurfaceClassName } from "@/components/skiper-ui/cutout-card-tokens";
 import { cn } from "@/lib/utils";
-import { CirclePlay, CodeXml, ExternalLink, X } from "lucide-react";
-import * as m from "motion/react-m";
+import {
+	ChevronLeft,
+	ChevronRight,
+	CirclePlay,
+	CodeXml,
+	ExternalLink,
+	X,
+} from "lucide-react";
+import { AnimatePresence, motion } from "motion/react";
+import Image from "next/image";
 import { useEffect, useState } from "react";
-import { projectsData } from "@/content/projects";	
+import { projectsData } from "@/content/projects";
 
 const SLIDE_INTERVAL_MS = 3500;
 
-// Deterministic order. This previously shuffled with Math.random() inside a
-// useState initializer, which runs on both the server and the client — the two
-// renders disagreed and React logged a hydration mismatch on every load.
 const featuredProjects = projectsData.slice(0, 6);
 
 interface LightboxState {
@@ -40,13 +36,13 @@ function Lightbox({ state, onClose }: { state: LightboxState; onClose: () => voi
 		<div
 			aria-label={state.alt}
 			aria-modal="true"
-			className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-[1rem] backdrop-blur-sm"
+			className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm"
 			onClick={onClose}
 			role="dialog"
 		>
 			<button
 				aria-label="Close"
-				className="absolute top-[1rem] right-[1rem] cursor-pointer rounded-full bg-white/10 p-[0.5rem] text-white transition-colors hover:bg-white/25"
+				className="absolute top-4 right-4 cursor-pointer rounded-full bg-white/10 p-2 text-white transition-colors hover:bg-white/25"
 				onClick={onClose}
 				type="button"
 			>
@@ -58,7 +54,7 @@ function Lightbox({ state, onClose }: { state: LightboxState; onClose: () => voi
 			{/* eslint-disable-next-line @next/next/no-img-element */}
 			<img
 				alt={state.alt}
-				className="max-h-[85vh] max-w-[90vw] rounded-[12px] object-contain shadow-2xl"
+				className="max-h-[85vh] max-w-[90vw] rounded-xl object-contain shadow-2xl"
 				onClick={(event) => event.stopPropagation()}
 				src={state.src}
 			/>
@@ -75,7 +71,6 @@ function ProjectCardItem({
 	paused: boolean;
 	onExpand: (state: LightboxState) => void;
 }) {
-	const stagger = useCutoutContentStaggerVariants();
 	const images = [project.imageUrl, ...(project.screenshots ?? [])].filter(
 		(src): src is string => Boolean(src),
 	);
@@ -100,21 +95,22 @@ function ProjectCardItem({
 	const active = images[index] ?? images[0];
 
 	return (
-		<CutoutCard className={cutoutCardSurfaceClassName}>
-			<CutoutCardMedia className="h-72 w-full">
+		<article className="group border-t border-border pt-10 first:border-t-0 first:pt-0">
+			<div className="relative aspect-16/10 w-full overflow-hidden rounded-2xl bg-muted">
 				{images.map((src, i) => (
-					<CutoutCardImage
+					<Image
 						alt={`${project.title} — screenshot ${i + 1}`}
 						className={cn(
-							"transition-all duration-700",
+							"object-cover transition-all duration-700",
 							i === index ? "opacity-100" : "opacity-0",
 						)}
+						fill
 						key={src}
+						sizes="(min-width: 768px) 640px, 100vw"
 						src={src}
 						unoptimized
 					/>
 				))}
-				<CutoutCardOverlay />
 				<button
 					aria-label={`Expand ${project.title} screenshot`}
 					className="absolute inset-0 cursor-zoom-in"
@@ -124,12 +120,38 @@ function ProjectCardItem({
 					type="button"
 				/>
 				{images.length > 1 && (
-					<div className="absolute bottom-[1rem] left-1/2 flex -translate-x-1/2 gap-1.5">
+					<>
+						<button
+							aria-label="Previous image"
+							className="absolute top-1/2 left-3 z-10 flex size-8 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-black/45 text-white transition-all duration-200 hover:bg-black/70 active:scale-95"
+							onClick={() =>
+								setIndex(
+									(current) => (current - 1 + images.length) % images.length,
+								)
+							}
+							type="button"
+						>
+							<ChevronLeft className="size-4" />
+						</button>
+						<button
+							aria-label="Next image"
+							className="absolute top-1/2 right-3 z-10 flex size-8 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-black/45 text-white transition-all duration-200 hover:bg-black/70 active:scale-95"
+							onClick={() =>
+								setIndex((current) => (current + 1) % images.length)
+							}
+							type="button"
+						>
+							<ChevronRight className="size-4" />
+						</button>
+					</>
+				)}
+				{images.length > 1 && (
+					<div className="absolute bottom-3 left-1/2 flex -translate-x-1/2 gap-1.5">
 						{images.map((src, i) => (
 							<button
 								aria-label={`Show image ${i + 1} of ${images.length}`}
 								className={cn(
-									"size-[0.5rem] cursor-pointer rounded-full transition-colors",
+									"size-2 cursor-pointer rounded-full transition-colors",
 									i === index ? "bg-white" : "bg-white/40 hover:bg-white/70",
 								)}
 								key={src}
@@ -139,76 +161,20 @@ function ProjectCardItem({
 						))}
 					</div>
 				)}
-			</CutoutCardMedia>
-			<CutoutCardContent>
-				<m.div
-					className="space-y-3"
-					initial="hidden"
-					variants={stagger.container}
-					viewport={{ once: true }}
-					whileInView="show"
-				>
-					<m.h3
-						className="font-semibold text-lg tracking-tight"
-						variants={stagger.item}
-					>
-						{project.title}
-					</m.h3>
-					<m.p
-						className={cn(
-							"text-lg text-muted-foreground",
-							project.summary && "font-[450]",
-							!expanded && !project.summary && "line-clamp-3",
-						)}
-						variants={stagger.item}
-					>
-						{project.summary ?? project.description}
-					</m.p>
-					{expanded && project.summary && (
-						// Own initial/animate: the card's whileInView already ran
-						// (`once: true`), so an inherited "hidden" would never resolve.
-						<m.p
-							animate="show"
-							className="text-md text-muted-foreground"
-							initial="hidden"
-							variants={stagger.item}
-						>
-							{project.description}
-						</m.p>
-					)}
-				</m.div>
-				<m.div
-					className="mt-3"
-					initial="hidden"
-					variants={stagger.container}
-					viewport={{ once: true }}
-					whileInView="show"
-				>
-					<m.button
-						aria-expanded={expanded}
-						className="cursor-pointer font-medium text-sm text-muted-foreground underline-offset-4 transition-colors hover:text-foreground hover:underline"
-						onClick={() => setExpanded((value) => !value)}
-						type="button"
-						variants={stagger.item}
-					>
-						{expanded ? "Read less" : "Read more"}
-					</m.button>
-				</m.div>
-				<m.div
-					className="mt-5 flex flex-wrap gap-2"
-					initial="hidden"
-					variants={stagger.container}
-					viewport={{ once: true }}
-					whileInView="show"
-				>
+			</div>
+
+			<div className="mt-5 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
+				<h3 className="font-display text-2xl font-medium tracking-tight md:text-3xl">
+					{project.title}
+				</h3>
+				<div className="flex flex-wrap gap-2">
 					{links.map(({ href, label, icon: Icon }) => (
-						<m.a
+						<a
 							className="group/link flex items-center rounded-full bg-secondary px-3.5 py-1.5 font-medium text-xs transition-colors duration-200 hover:bg-foreground active:scale-95"
 							href={href}
 							key={label}
 							rel="noopener noreferrer"
 							target="_blank"
-							variants={stagger.item}
 						>
 							{/* Colour sits on this span, not the <a>: an unlayered
 							    `a { color: inherit }` in once-ui's reset outranks Tailwind's
@@ -217,11 +183,44 @@ function ProjectCardItem({
 								<Icon className="size-3.5 transition-transform duration-200 group-hover/link:scale-110" />
 								{label}
 							</span>
-						</m.a>
+						</a>
 					))}
-				</m.div>
-			</CutoutCardContent>
-		</CutoutCard>
+				</div>
+			</div>
+
+			<p className="mt-2 max-w-[60ch] text-base text-muted-foreground">
+				{project.summary ?? project.description}
+			</p>
+
+			<AnimatePresence initial={false}>
+				{expanded && project.summary && (
+					<motion.div
+						animate={{ height: "auto", opacity: 1 }}
+						className="overflow-hidden"
+						exit={{ height: 0, opacity: 0 }}
+						initial={{ height: 0, opacity: 0 }}
+						key="description"
+						transition={{ duration: 0.3, ease: [0.25, 0.1, 0.25, 1] }}
+					>
+						<p className="mt-3 max-w-[60ch] text-base text-muted-foreground">
+							{project.description}
+						</p>
+					</motion.div>
+				)}
+			</AnimatePresence>
+
+			{project.summary && (
+				<button
+					aria-expanded={expanded}
+					className="mt-3 cursor-pointer font-medium text-sm text-muted-foreground underline-offset-4 transition-colors hover:text-foreground hover:underline"
+					onClick={() => setExpanded((value) => !value)}
+					type="button"
+				>
+					{expanded ? "Read less" : "Read more"}
+				</button>
+			)}
+
+		</article>
 	);
 }
 
@@ -230,7 +229,7 @@ function ProjectCard() {
 
 	return (
 		<>
-			<div className="grid grid-cols-1 items-start gap-2 md:grid-cols-2">
+			<div className="flex w-full flex-col gap-12">
 				{featuredProjects.map((project) => (
 					<ProjectCardItem
 						key={project.title}

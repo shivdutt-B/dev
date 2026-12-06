@@ -20,14 +20,14 @@ export default function ProjectsSection({ id }: { id: string }) {
 			</Flex>
 			<ActionRow
 				buttons={[
+					// {
+					// 	text: "View more",
+					// 	boxColor: "bg-rose-500",
+					// 	pattern: "linkedin",
+					// 	href: socials.linkedin,
+					// },
 					{
-						text: "View more",
-						boxColor: "bg-rose-500",
-						pattern: "linkedin",
-						href: socials.linkedin,
-					},
-					{
-						text: "View on Github",
+						text: "View All On Github",
 						boxColor: "bg-indigo-500",
 						pattern: "arrow",
 						href: socials.github,
