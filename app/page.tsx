@@ -52,12 +52,17 @@ export default function Home() {
           </Flex>
           <Flex
             fillWidth
-            className="relative"
+            className="relative mt-14"
             overflowX="hidden"
             overflowY="hidden"
-            style={{ minHeight: "60svh", minWidth: "100%" }}
+            style={{ height: "50svh", minWidth: "100%" }}
           >
-            <CrowdCanvas src="/images/peeps/all-peeps.png" rows={15} cols={7} />
+            <CrowdCanvas
+              src="/images/peeps/all-peeps.png"
+              rows={15}
+              cols={7}
+              scale={0.7}
+            />
           </Flex>
         </Flex>
         <Flex fillWidth paddingBottom={0.75}>

@@ -7,12 +7,14 @@ interface CrowdCanvasProps {
 	src: string;
 	rows?: number;
 	cols?: number;
+	scale?: number;
 }
 
 export default function CrowdCanvas({
 	src,
 	rows = 15,
 	cols = 7,
+	scale = 1,
 }: CrowdCanvasProps) {
 	const canvasRef = useRef<HTMLCanvasElement>(null);
 
@@ -27,6 +29,7 @@ export default function CrowdCanvas({
 			src,
 			rows,
 			cols,
+			scale,
 		};
 
 		// UTILS
@@ -154,8 +157,8 @@ export default function CrowdCanvas({
 				walk: null,
 				setRect: (rect: number[]) => {
 					peep.rect = rect;
-					peep.width = rect[2];
-					peep.height = rect[3];
+					peep.width = rect[2] * config.scale;
+					peep.height = rect[3] * config.scale;
 					peep.drawArgs = [peep.image, ...rect, 0, 0, peep.width, peep.height];
 				},
 				render: (ctx: CanvasRenderingContext2D) => {
@@ -298,7 +301,7 @@ export default function CrowdCanvas({
 		};
 	}, [src, rows, cols]);
 	return (
-		<canvas ref={canvasRef} className="absolute bottom-0 h-[90vh] w-full" />
+		<canvas ref={canvasRef} className="absolute bottom-0 h-full w-full" />
 	);
 }
 

@@ -50,7 +50,7 @@ export default function HeroSection({ id }: { id: string }) {
         gap={1}
         m={{ direction: "column-reverse" }}
       >
-        <Row center gap={1} className="transition-colors duration-400">
+        <Row gap={1} className="transition-colors duration-400">
           <PremiumButton
             text="Github"
             className="w-fit"
@@ -63,12 +63,6 @@ export default function HeroSection({ id }: { id: string }) {
             boxColor="bg-teal-500"
             href={socials.resume}
           />
-          {/* <PremiumButton
-            text="Linkedin"
-            className="w-fit"
-            boxColor="bg-sky-500"
-            href={socials.linkedin}
-          /> */}
         </Row>
       </Flex>
     </Flex>

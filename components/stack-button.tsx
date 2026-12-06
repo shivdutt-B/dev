@@ -18,11 +18,13 @@ interface StackButtonProps {
 	label: string;
 	color?: string;
 	overrideMediaUrl?: string;
+	icon?: string;
 }
 
 export function StackButton({
 	url,
 	label,
+	icon,
 	overrideMediaUrl,
 }: StackButtonProps) {
 	const domain = extractDomain(url);
@@ -34,6 +36,10 @@ export function StackButton({
 			: domain
 				? `https://www.google.com/s2/favicons?domain=${domain}&sz=64`
 				: "/img.jpg";
+	const iconSrc =
+		icon && !useOverride
+			? `https://skillicons.dev/icons?i=${icon}&theme=light`
+			: faviconSrc;
 
 	return (
 		<a
@@ -53,7 +59,7 @@ export function StackButton({
 				center
 			>
 				<Media
-					src={faviconSrc}
+					src={iconSrc}
 					width={1.5}
 					height={1.5}
 					className="rounded-md"

@@ -12,7 +12,7 @@ export default function SkillsSection({ id }: { id: string }) {
 		<SectionRoot id={id}>
 			<SectionHeading before="Skills &" highlight="stacks." />
 			<SectionText>
-				Here's a snapshot of the technologies I work with regularly:
+				Here&apos;s a snapshot of the technologies I work with regularly:
 			</SectionText>
 			<Column fillWidth fillHeight horizontal="center" vertical="start" gap={2}>
 				{stacksData.map((cat) => (
@@ -31,6 +31,7 @@ export default function SkillsSection({ id }: { id: string }) {
 									label={item.label}
 									color={item.color ?? cat.parentColor}
 									overrideMediaUrl={item.overrideMediaUrl}
+									icon={item.icon}
 								/>
 							))}
 						</Flex>

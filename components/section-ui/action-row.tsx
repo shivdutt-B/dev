@@ -20,11 +20,6 @@ export function ActionRow({ buttons }: ActionRowProps) {
 		<Flex fitWidth marginTop={1} direction="row" vertical="center" gap={1} wrap>
 			{buttons.map((btn, i) => (
 				<Fragment key={btn.text}>
-					{i > 0 && (
-						<Text className="font-body font-normal text-lg text-muted-foreground">
-							or
-						</Text>
-					)}
 					<PremiumButton
 						text={btn.text}
 						boxColor={btn.boxColor}
