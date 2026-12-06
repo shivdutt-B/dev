@@ -1,6 +1,7 @@
 "use client";
 
-import { Flex, Row, Text } from "@once-ui-system/core";
+import { Flex, Row } from "@once-ui-system/core";
+import Image from "next/image";
 import { Inline } from "@/components/inline";
 import PremiumButton from "@/components/premium-button";
 import { profile } from "@/content/profile";
@@ -14,26 +15,34 @@ export default function HeroSection({ id }: { id: string }) {
       horizontal="start"
       vertical="start"
       fillWidth
-      gap={1}
+      gap={4}
     >
-      <Inline
-        className="wrap-break-word font-display font-normal font-s text-foreground opacity-90"
-        style={{ fontWeight: "500" }}
-      >
-        <>
-          Hi I&apos;m {profile.name} —{" "}
-          <span className="text-muted-foreground">
-            {profile.role}, based in {profile.location}.
-          </span>
-        </>
-      </Inline>
-      <Text
-        variant="label-default-xl"
-        onBackground="neutral-weak"
-        className="font-medium opacity-70"
-      >
-        <b>{profile.greeting}</b>
-      </Text>
+      <Flex direction="column" gap={1}>
+        <div className="size-32 overflow-hidden rounded-2xl">
+          <Image
+            src="/me/me.png"
+            alt={profile.name}
+            width={128}
+            height={128}
+            className="size-full object-cover"
+            unoptimized
+          />
+        </div>
+        <Inline className="wrap-break-word font-display font-medium text-xl text-muted-foreground">
+          {profile.name}
+        </Inline>
+        <Inline className="wrap-break-word font-display font-medium text-4xl text-foreground">
+          {profile.role} — I build scalable web applications, deployment
+          platforms, and monitoring tools.
+        </Inline>
+        <Inline className="wrap-break-word font-display text-sm text-muted-foreground">
+          {profile.education.degree} — 
+          {profile.education.years}
+        </Inline>
+        <Inline className="wrap-break-word font-display text-sm text-muted-foreground">
+          {profile.city}, {profile.location}
+        </Inline>
+      </Flex>
       <Flex
         fillWidth
         fitHeight
