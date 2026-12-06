@@ -11,6 +11,7 @@ interface PremiumButtonProps {
 	href?: string;
 	onClick?: () => void;
 	ariaLabel?: string;
+	size?: "sm" | "md";
 }
 
 const PremiumButton = ({
@@ -21,7 +22,9 @@ const PremiumButton = ({
 	href,
 	onClick,
 	ariaLabel,
+	size = "md",
 }: PremiumButtonProps) => {
+	const compact = size === "sm";
 	const Tag = href ? "a" : "button";
 	return (
 		<Tag
@@ -31,12 +34,22 @@ const PremiumButton = ({
 			onClick={onClick}
 			aria-label={ariaLabel}
 			className={cn(
-				"relative flex h-[44px] cursor-pointer items-center gap-2 rounded-[8px] bg-foreground pr-5 pl-[52px] tracking-tight no-underline transition-all duration-400 ease-out hover:scale-105 hover:transition-transform hover:duration-400 hover:ease-out active:scale-[0.98] dark:border dark:border-neutral-800",
+				"relative flex cursor-pointer items-center gap-2 bg-foreground tracking-tight no-underline transition-all duration-400 ease-out hover:scale-105 hover:transition-transform hover:duration-400 hover:ease-out active:scale-[0.98] dark:border dark:border-neutral-800",
+				compact
+					? "h-9 min-w-24 overflow-hidden rounded-[6px] pl-9"
+					: "h-[44px] rounded-[8px] pr-5 pl-[52px]",
 				className,
 			)}
 		>
-			<Box boxColor={boxColor} pattern={pattern} />
-			<span className="font-medium text-white">{text}</span>
+			<Box boxColor={boxColor} compact={compact} pattern={pattern} />
+			<span
+				className={cn(
+					"font-medium text-white",
+					compact && "flex-1 text-center text-sm",
+				)}
+			>
+				{text}
+			</span>
 		</Tag>
 	);
 };
@@ -88,9 +101,11 @@ const isGlobe = (row: number, col: number, offset: number) => {
 
 const Box = ({
 	boxColor,
+	compact,
 	pattern,
 }: {
 	boxColor?: string;
+	compact?: boolean;
 	pattern: "arrow" | "x" | "mail" | "linkedin" | "repository" | "globe";
 }) => {
 	const [step, setStep] = useState(0);
@@ -115,7 +130,7 @@ const Box = ({
 
 	return (
 		<div
-			className={`absolute inset-y-0 left-4 my-auto flex size-9 flex-col items-center justify-center gap-px rounded-[4px] shadow-sm transition-all duration-400 ease-out ${boxColor} `}
+			className={`absolute flex flex-col items-center justify-center gap-px shadow-sm transition-all duration-400 ease-out ${compact ? "top-0.5 bottom-0.5 left-0.5 w-8 rounded-[4px]" : "inset-y-0 left-4 my-auto size-9 rounded-[4px]"} ${boxColor} `}
 		>
 			{[0, 1, 2, 3, 4].map((row) => (
 				<div key={row} className="flex gap-[2px]">
