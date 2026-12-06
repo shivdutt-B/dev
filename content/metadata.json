@@ -1,17 +1,16 @@
 {
 	"site": {
 		"url": "https://shivdutt.dev",
-		"name": "Home / Shivdutt Bhadakwad",
-		"description": "Full stack developer and DevOps engineer building deployment platforms and monitoring tools."
+		"name": "Shivdutt Bhadakwad",
+		"tagline": "Full Stack Developer & DevOps Engineer",
+		"description": "Full stack developer and DevOps engineer building deployment platforms, monitoring tools, and scalable web applications."
 	},
 	"openGraph": {
 		"locale": "en_US",
-		"type": "website",
-		"image": "/og.png"
+		"type": "website"
 	},
 	"twitter": {
-		"card": "summary_large_image",
-		"image": "/og.png"
+		"card": "summary_large_image"
 	},
 	"robots": {
 		"index": true,

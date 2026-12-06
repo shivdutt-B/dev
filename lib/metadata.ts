@@ -2,9 +2,11 @@ import type { Metadata } from "next";
 import config from "@/content/metadata.json" with { type: "json" };
 
 export function getMetadata(): Metadata {
+	const title = `${config.site.name} — ${config.site.tagline}`;
+
 	return {
 		title: {
-			default: config.site.name,
+			default: title,
 			template: `%s — ${config.site.name}`,
 		},
 		description: config.site.description,
@@ -12,26 +14,20 @@ export function getMetadata(): Metadata {
 		alternates: {
 			canonical: config.site.url,
 		},
+		authors: [{ name: config.site.name, url: config.site.url }],
+		creator: config.site.name,
 		openGraph: {
-			title: config.site.name,
+			title,
 			description: config.site.description,
 			url: config.site.url,
 			siteName: config.site.name,
 			locale: config.openGraph.locale,
 			type: "website",
-			images: [
-				{
-					url: config.openGraph.image,
-					width: 1200,
-					height: 630,
-				},
-			],
 		},
 		twitter: {
 			card: "summary_large_image",
-			title: config.site.name,
+			title,
 			description: config.site.description,
-			images: [config.twitter.image],
 		},
 		robots: {
 			index: config.robots.index,

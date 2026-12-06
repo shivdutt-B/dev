@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { DM_Sans, Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { cn } from "@/lib/utils";
@@ -21,6 +21,11 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = getMetadata();
+
+export const viewport: Viewport = {
+	colorScheme: "light",
+	themeColor: "#f5f4f3",
+};
 
 export default function RootLayout({
   children,
