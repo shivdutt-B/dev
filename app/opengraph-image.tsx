@@ -1,10 +1,16 @@
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
 import { ImageResponse } from "next/og";
 
 export const alt = "Shivdutt Bhadakwad — Full Stack Development & DevOps";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
+export const runtime = "nodejs";
 
-export default function OpengraphImage() {
+export default async function OpengraphImage() {
+	const bg = await readFile(join(process.cwd(), "app", "opengraph.png"));
+	const bgSrc = `data:image/png;base64,${bg.toString("base64")}`;
+
 	return new ImageResponse(
 		(
 			<div
@@ -14,13 +20,38 @@ export default function OpengraphImage() {
 					display: "flex",
 					flexDirection: "column",
 					justifyContent: "space-between",
-					background: "#f5f4f3",
-					backgroundImage:
-						"radial-gradient(circle at 90% 6%, rgba(15,118,110,0.18), transparent 52%), radial-gradient(circle at 0% 100%, rgba(249,115,22,0.16), transparent 48%)",
-					color: "#1c1917",
+					position: "relative",
+					background: "#0a0a0a",
 					padding: "72px 80px",
+					color: "#fafaf9",
 				}}
 			>
+				<img
+					src={bgSrc}
+					width={1200}
+					height={675}
+					style={{
+						position: "absolute",
+						top: 0,
+						left: 0,
+						width: "100%",
+						height: "100%",
+						objectFit: "cover",
+					}}
+				/>
+				<div
+					style={{
+						position: "absolute",
+						top: 0,
+						left: 0,
+						width: "100%",
+						height: "100%",
+						display: "flex",
+						backgroundImage:
+							"linear-gradient(90deg, rgba(0,0,0,0.82) 0%, rgba(0,0,0,0.62) 48%, rgba(0,0,0,0.18) 100%)",
+					}}
+				/>
+
 				<div
 					style={{
 						display: "flex",
@@ -37,8 +68,8 @@ export default function OpengraphImage() {
 								width: "54px",
 								height: "54px",
 								borderRadius: "14px",
-								background: "#1c1917",
-								color: "#f5f4f3",
+								background: "rgba(255,255,255,0.1)",
+								border: "1px solid rgba(255,255,255,0.28)",
 								fontSize: "23px",
 								fontWeight: 700,
 								letterSpacing: "-0.02em",
@@ -48,9 +79,10 @@ export default function OpengraphImage() {
 						</div>
 						<div
 							style={{
+								display: "flex",
 								fontSize: "27px",
-								color: "#57534e",
-								letterSpacing: "-0.01em",
+								color: "#d6d3d1",
+								letterSpacing: "0.01em",
 							}}
 						>
 							shivdutt.dev
@@ -60,7 +92,7 @@ export default function OpengraphImage() {
 						style={{
 							display: "flex",
 							fontSize: "19px",
-							color: "#78716c",
+							color: "#a8a29e",
 							letterSpacing: "0.12em",
 							textTransform: "uppercase",
 						}}
@@ -105,7 +137,7 @@ export default function OpengraphImage() {
 							style={{
 								display: "flex",
 								fontSize: "34px",
-								color: "#57534e",
+								color: "#d6d3d1",
 								letterSpacing: "-0.01em",
 							}}
 						>
@@ -119,14 +151,14 @@ export default function OpengraphImage() {
 						display: "flex",
 						alignItems: "center",
 						justifyContent: "space-between",
-						borderTop: "2px solid rgba(28,25,23,0.12)",
+						borderTop: "1px solid rgba(255,255,255,0.2)",
 						paddingTop: "26px",
 					}}
 				>
-					<div style={{ display: "flex", fontSize: "22px", color: "#78716c" }}>
+					<div style={{ display: "flex", fontSize: "22px", color: "#a8a29e" }}>
 						B.E. Computer Engineering — 2023–2027
 					</div>
-					<div style={{ display: "flex", fontSize: "22px", color: "#78716c" }}>
+					<div style={{ display: "flex", fontSize: "22px", color: "#a8a29e" }}>
 						Building deployment platforms & monitoring tools
 					</div>
 				</div>
