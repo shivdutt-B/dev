@@ -21,8 +21,8 @@ export default async function OpengraphImage() {
 					flexDirection: "column",
 					justifyContent: "space-between",
 					position: "relative",
-					background: "#0a0a0a",
-					padding: "72px 80px",
+					background: "#0b0b0b",
+					padding: "76px 80px",
 					color: "#fafaf9",
 				}}
 			>
@@ -48,118 +48,53 @@ export default async function OpengraphImage() {
 						height: "100%",
 						display: "flex",
 						backgroundImage:
-							"linear-gradient(90deg, rgba(0,0,0,0.82) 0%, rgba(0,0,0,0.62) 48%, rgba(0,0,0,0.18) 100%)",
+							"linear-gradient(180deg, rgba(0,0,0,0.45) 0%, rgba(0,0,0,0.2) 42%, rgba(0,0,0,0.82) 100%)",
 					}}
 				/>
 
-				<div
-					style={{
-						display: "flex",
-						alignItems: "center",
-						justifyContent: "space-between",
-					}}
-				>
-					<div style={{ display: "flex", alignItems: "center", gap: "18px" }}>
-						<div
-							style={{
-								display: "flex",
-								alignItems: "center",
-								justifyContent: "center",
-								width: "54px",
-								height: "54px",
-								borderRadius: "14px",
-								background: "rgba(255,255,255,0.1)",
-								border: "1px solid rgba(255,255,255,0.28)",
-								fontSize: "23px",
-								fontWeight: 700,
-								letterSpacing: "-0.02em",
-							}}
-						>
-							SB
-						</div>
-						<div
-							style={{
-								display: "flex",
-								fontSize: "27px",
-								color: "#d6d3d1",
-								letterSpacing: "0.01em",
-							}}
-						>
-							shivdutt.dev
-						</div>
-					</div>
+				<div style={{ display: "flex", alignItems: "center", gap: "14px" }}>
 					<div
 						style={{
 							display: "flex",
-							fontSize: "19px",
-							color: "#a8a29e",
-							letterSpacing: "0.12em",
-							textTransform: "uppercase",
+							width: "12px",
+							height: "12px",
+							borderRadius: "9999px",
+							background: "#f97316",
+						}}
+					/>
+					<div
+						style={{
+							display: "flex",
+							fontSize: "28px",
+							color: "#c8c5c2",
+							letterSpacing: "-0.01em",
 						}}
 					>
-						Pune, Maharashtra, India
+						shivdutt.dev
 					</div>
 				</div>
 
-				<div style={{ display: "flex", flexDirection: "column" }}>
+				<div style={{ display: "flex", flexDirection: "column", gap: "22px" }}>
 					<div
 						style={{
 							display: "flex",
-							flexDirection: "column",
-							fontSize: "112px",
-							fontWeight: 700,
-							letterSpacing: "-0.05em",
-							lineHeight: 0.92,
+							fontSize: "84px",
+							fontWeight: 600,
+							letterSpacing: "-0.04em",
+							lineHeight: 1,
 						}}
 					>
-						<div style={{ display: "flex" }}>Shivdutt</div>
-						<div style={{ display: "flex" }}>Bhadakwad</div>
+						Shivdutt Bhadakwad
 					</div>
 					<div
 						style={{
 							display: "flex",
-							alignItems: "center",
-							gap: "20px",
-							marginTop: "34px",
+							fontSize: "32px",
+							color: "#8f8b88",
+							letterSpacing: "-0.01em",
 						}}
 					>
-						<div
-							style={{
-								display: "flex",
-								width: "56px",
-								height: "8px",
-								borderRadius: "9999px",
-								backgroundImage:
-									"linear-gradient(90deg, #0f766e 0%, #f97316 100%)",
-							}}
-						/>
-						<div
-							style={{
-								display: "flex",
-								fontSize: "34px",
-								color: "#d6d3d1",
-								letterSpacing: "-0.01em",
-							}}
-						>
-							Full Stack Development & DevOps
-						</div>
-					</div>
-				</div>
-
-				<div
-					style={{
-						display: "flex",
-						alignItems: "center",
-						justifyContent: "space-between",
-						borderTop: "1px solid rgba(255,255,255,0.2)",
-						paddingTop: "26px",
-					}}
-				>
-					<div style={{ display: "flex", fontSize: "22px", color: "#a8a29e" }}>
-						B.E. Computer Engineering — 2023–2027
-					</div>
-					<div style={{ display: "flex", fontSize: "22px", color: "#a8a29e" }}>
-						Building deployment platforms & monitoring tools
+						Full Stack Development & DevOps
 					</div>
 				</div>
 			</div>
