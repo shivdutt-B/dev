@@ -20,9 +20,9 @@ export const projectsData: Projects[] = [
 	{
 		title: "Gorr",
 		summary:
-			"One-click deployments with live build logs and real-time monitoring, built on AWS ECS.",
+			"Takes your app from GitHub to live in one click, with real-time build logs, on AWS ECS.",
 		description:
-			"A cloud-based application deployment platform that enables one-click deployments, real-time monitoring, and live log streaming, powered by AWS S3 & ECS. Architected a microservices-based deployment platform with live build monitoring, & dynamic domain routing, handling 100+ concurrent deployments using AWS ECS. Automatically fetches source code from GitHub and intelligently detects the project framework (React.js, Next.js, Vue.js, etc.) to configure the appropriate build and deployment pipeline. Engineered a live deployment log viewer using Socket.IO & Redis, allowing users to monitor application deployments in real time with ≤100ms latency.",
+			"A cloud deployment platform that takes an app from a GitHub repository to a live URL in one click. Scaled to 100+ concurrent deployments, with live build monitoring and dynamic domain routing, by architecting TypeScript and Node.js microservices that use Docker, AWS ECS and S3. Enabled one-click deployment for all major frontend frameworks like React.js, Angular.js, Vue.js etc by building a pipeline that detects the framework and configures the build and deploy steps. Delivered live deployment logs with ≤100ms latency by streaming them to a React.js log viewer through Redis and Socket.IO.",
 		imageUrl: "/projects/gorr.png",
 		screenshots: [
 			"/projects/gorr/ss1.png",
@@ -50,9 +50,9 @@ export const projectsData: Projects[] = [
 	{
 		title: "Heimdall",
 		summary:
-			"Keeps backend servers awake and tracks uptime in real time, eliminating cold starts.",
+			"Keeps backend servers awake and tracks uptime in real time, with 2.8M+ pings made so far.",
 		description:
-			"A server monitoring platform used by 25+ users that prevents servers hosted on Render, Railway, & Fly.io from shutting down due to inactivity by automatic pinging, eliminating cold starts while tracking real-time metrics. Architected an automated monitoring system that pings backend servers thousands of times daily, preventing servers from sleeping & eliminating 30–50 seconds of load delays. Engineered background task queues using BullMQ & Redis handling 7.5K+ jobs per day, while sending instant alerts if the server goes offline. Built a live monitoring dashboard with React & Recharts & implemented intelligent caching using Recoil, reducing redundant API calls by 50%.",
+			"A server monitoring platform used by 25+ users that keeps backends on Render, Railway and Fly.io from going to sleep, with over 2.8 million pings made so far. Eliminated 30–50 seconds of cold-start delay by building a Node.js and Express.js monitoring system that pings servers thousands of times a day. Processed 7.5K+ background jobs per day, with instant downtime alerts, by engineering asynchronous task queues using BullMQ and Redis. Reduced redundant API calls by 50% by building a live metrics dashboard in React.js and Recharts with Recoil-based caching.",
 		imageUrl: "/projects/heimdall.png",
 		screenshots: [
 			"/projects/heimdall/ss1.png",

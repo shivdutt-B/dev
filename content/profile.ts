@@ -4,7 +4,7 @@
 export const profile = {
 	name: "Shivdutt Bhadakwad",
 	role: "Full Stack Development & DevOps",
-	city: "Pune",
+	city: "Pune, India",
 	location: "Maharashtra, India",
 	about:
 		"I'm a computer engineering student passionate about building full-stack applications that scale seamlessly. From developing deployment platforms to designing monitoring tools, I love transforming ideas into impactful products while continuously exploring modern web and DevOps technologies.",

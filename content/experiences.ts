@@ -9,11 +9,11 @@ export const experiences: Experience[] = [
 		logo: "/experience/bytehint.png",
 		url: "https://bytehint.com",
 		startDate: "Oct 25",
-		endDate: "Mar 26",
+		endDate: "Apr 26",
 		achievements: [
-			"Rebuilt company website in Next.js across 12 pages, boosting Lighthouse score from **44 to 91** & doubling average session duration from **1 min to 2.5 mins**.",
-			"Integrated Strapi CMS across 4 page templates, cutting website update time from **3.5 hrs to under 1 hr** and enabling non-technical editors to publish without developer involvement.",
-			"Developed a real-time alerting system with AWS CloudWatch, SNS & Spike.sh for a application serving **900K+ users**, reducing incident detection time from **30 minutes to under 2 minutes**.",
+			"Improved website performance & visitor engagement by rebuilding all 12 pages in Next.js, raising Lighthouse score from **44 to 91** & average visit duration from **1 min to 2.5 mins**.",
+			"Cut website update time by **71.4%**, from **3.5 hrs to under 1 hr**, by setting up Strapi CMS & enabling non-technical staff to publish content independently.",
+			"Reduced incident detection time from **30 minutes to under 2 minutes** for an application serving **1M+ users** with automated alerts using AWS CloudWatch, SNS & Spike.sh.",
 		],
 	},
 	{
@@ -22,11 +22,11 @@ export const experiences: Experience[] = [
 		logo: "/experience/deeplure.png",
 		url: "https://deeplure.org",
 		startDate: "Aug 25",
-		endDate: "Sep 25",
+		endDate: "Oct 25",
 		achievements: [
-			"Deployed **3 microservices** via GitHub Actions CI/CD, automating **6+ manual steps** & slashing release cycle time from **1 hr to under 10 mins**.",
-			"Managed **15+ secrets** via Infisical, eliminating all hardcoded credentials in production & reducing credential-related security risk to almost zero.",
-			"Containerized **3 production microservices** using Docker, ensuring consistent deployments across development and production while eliminating environment-related issues.",
+			"Shortened release time by **83.3%**, from **1 hr to under 10 mins**, by automating **6+ manual steps** across 3 services using GitHub Actions CI/CD.",
+			"Strengthened security by eliminating passwords & access keys from live code, moving **15+ secrets** into Infisical for secure secrets management.",
+			"Reduced setup-related errors by containerizing 3 services with Docker, ensuring consistent execution across different environments.",
 		],
 	},
 	{
@@ -36,11 +36,11 @@ export const experiences: Experience[] = [
 		// No public site yet: set `url` and the name, logo and link icon
 		// become clickable automatically.
 		startDate: "Sep 24",
-		endDate: "Oct 24",
+		endDate: "Nov 24",
 		achievements: [
-			"Co-founded a digital agency delivering website development, UI/UX design, SEO, & branding solutions for small & medium-sized businesses, onboarding **4 clients** within **2 months** & generating **₹100K+ in revenue**.",
-			"Delivered **5 projects** driving a **30% average increase** in user engagement, directly generating **2 referral clients**.",
-			"Developed a biometric attendance system for **50+ workers**, significantly reducing manual attendance errors & saving supervisors **3+ hours per week**.",
+			"Earned **₹100K+ in revenue** & signed **4 clients** within 2 months by co-founding a digital agency offering website development, UI/UX design, SEO & brand identity services to small businesses.",
+			"Increased user engagement by an average of **30%** across **5 delivered projects**, resulting in **2 referral clients** through consistent project execution & client satisfaction.",
+			"Saved supervisors **3+ hours per week** & reduced attendance errors by **90%** by integrating a ZKTeco biometric attendance system with a custom React.js & Node.js dashboard.",
 		],
 	},
 ];

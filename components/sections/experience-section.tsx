@@ -10,7 +10,7 @@ import { education, experiences } from "@/content/experiences";
 export default function ExperienceSection({ id }: { id: string }) {
 	return (
 		<SectionRoot id={id}>
-			<SectionHeading before="Work and" highlight="Education." />
+			<SectionHeading before="Work" highlight="History." />
 			<SectionText>
 				I&apos;ve been fortunate to work with some incredible organizations and
 				contribute to building some cool stuff. Here are my work and education:
